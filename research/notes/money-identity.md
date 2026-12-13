@@ -1,6 +1,6 @@
 # Ghost Kit research notes: Money & Identity layer
 
-Researched 2026-12-12. US focus, with California legal notes. Every claim has a source. Where a source is secondary, advocacy-driven, or a vendor, the note says so. Items marked **[VERIFY]** need a primary-source check before publication.
+Researched 2026-12-12. US focus, with California legal notes. Every claim has a source. Where a source is secondary, advocacy-driven, or a vendor, the note says so. Items marked "unconfirmed" still need a primary-source check before publication (see the verification log in §5).
 
 > **Ground rule for the guide:** every technique below is legal. The guide does not cover, and must not cover, structuring, false identities, fake documents, or lying on government, bank, KYC, or credit forms. Section 3 explains where the legal lines are so readers stay on the right side of them.
 
@@ -31,7 +31,7 @@ Researched 2026-12-12. US focus, with California legal notes. Every claim has a 
 ### 1.3 Data brokers and "investigative" databases (the ICE pipeline)
 - **LexisNexis Accurint:** ICE signed a roughly $16.8M contract in 2021 after moving off Thomson Reuters CLEAR. Records later showed ICE ran millions of searches. https://theintercept.com/2021/04/02/ice-database-surveillance-lexisnexis/ ; https://techcrunch.com/2022/06/09/records-show-ice-uses-lexisnexis-to-check-millions-far-more-than-previously-thought/
 - **Thomson Reuters CLEAR:** ICE paid about $20.6M for CLEAR from 2017 to 2021 (House Oversight). A 2026 LawNext investigation found that DHS still appears to reach CLEAR through a separate contract. 404 Media reported a planned DHS/ICE payment to Thomson Reuters of about $125M for database access tied to "fraud" investigations. https://oversightdemocrats.house.gov/news/press-releases/oversight-subcommittee-launches-investigation-into-sale-of-utility-customer-info ; https://www.lawnext.com/2026/04/the-legal-tech-giants-powering-ice-part-1-how-thomson-reuters-and-lexisnexis-helped-support-americas-immigration-surveillance-machine.html ; https://www.404media.co/ice-to-pay-thomson-reuters-125-million-to-find-voter-fraud/
-- **TransUnion TLOxp:** marketed to law enforcement as covering more than 95% of the US population, with vehicle-location features. An ICE "support services" contract with TransUnion (about $1.1M potential, 2023–2028) was flagged by AFSC. The link to TLOxp is an inference from the contract's size. **[VERIFY on USAspending]** https://investigate.afsc.org/node/2296
+- **TransUnion TLOxp:** marketed to law enforcement as covering more than 95% of the US population, with vehicle-location features. An ICE "support services" contract with TransUnion (about $1.1M potential, 2023–2028) was flagged by AFSC. Unconfirmed: the link to TLOxp is an inference from the contract's size (not checked on USAspending). https://investigate.afsc.org/node/2296
 - **Purchased records go beyond finance.** The Airlines Reporting Corporation (owned by the major airlines) sold domestic flight records, including names, itineraries, and *payment/financial details*, to CBP and ICE through its Travel Intelligence Program. It reportedly told CBP not to reveal the source. https://www.404media.co/airlines-dont-want-you-to-know-they-sold-your-flight-data-to-dhs/?pubDate=20250612 ; https://www.eff.org/deeplinks/2025/07/data-brokers-are-selling-your-flight-information-cbp-and-ice
 - **ITINs:** Sen. Wyden alleged that ICE was buying immigrants' tax identifiers from a broker. https://www.404media.co/ice-appears-to-be-buying-immigrants-tax-identifiers-from-a-data-broker/
 
@@ -45,7 +45,7 @@ Researched 2026-12-12. US focus, with California legal notes. Every claim has a 
 
 ### 1.6 Retail loyalty programs and receipts
 - **Kroger/84.51°:** American Economic Liberties Project says Kroger's data business brings in hundreds of millions of dollars a year (advocacy figure). In May 2025 Consumer Reports found that Kroger profiles include an "income predictor" and that data is shared with more than 50 companies. Kroger disputes the pricing claims. https://therecord.media/kroger-using-loyalty-program-to-sell-customer-data ; https://www.consumerreports.org/media-room/press-releases/2025/05/consumer-reports-investigation-uncovers-krogers-widespread-data-collection-of-loyalty-program-members-to-create-secret-shopper-profiles
-- **Email receipts:** Google's account "Purchases" page has compiled purchase history parsed from Gmail receipts. Items could historically only be removed by deleting the email. Reports date from 2019. **[VERIFY current behavior]** https://www.digitaltrends.com/web/gmail-purchases-delete-data/ ; https://www.buzzfeednews.com/article/katienotopoulos/gmail-google-tracks-online-shopping
+- **Email receipts:** Google's account "Purchases" page has compiled purchase history parsed from Gmail receipts. Items could historically only be removed by deleting the email. Reports date from 2019. Unconfirmed: current (2026) behavior. https://www.digitaltrends.com/web/gmail-purchases-delete-data/ ; https://www.buzzfeednews.com/article/katienotopoulos/gmail-google-tracks-online-shopping
 - Many point-of-sale systems link a card number to your email for e-receipts, so a cash or card purchase can become an identified one.
 
 ### 1.7 P2P payment feeds
@@ -83,7 +83,7 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
   - Never give false registration information.
   - Gift cards are also a top scam vector.
 
-### 2.3 Virtual cards (Privacy.com and bank-issued virtual numbers) — **2/5** against brokers and merchants, **0/5** against the government, $0–$10/mo, legal
+### 2.3 Virtual cards (Privacy.com and bank-issued virtual numbers) — **2/5** against brokers and merchants, **0/5** against the government, $0–$25/mo, legal
 - **Privacy.com:** requires identity verification (KYC) and a linked US bank checking account. You must be a US citizen or legal resident and 18 or older. https://privacy.com/
 - **What it does well:**
   - Merchant-locked, single-use, or capped cards stop card-on-file breaches and unwanted renewals.
@@ -91,7 +91,8 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 - **What it doesn't do:**
   - Your bank and Privacy (and its issuing bank) see every transaction and merchant.
   - The merchant still gets your name, email, and shipping address unless you change them yourself.
-- Some plans let you set a custom name or descriptor on the card. **[VERIFY current features]** Using a nickname on a card the issuer has approved for that use is different from giving false information to the issuer. Never misstate identity during KYC.
+- **Plans (pricing page, 2026-12-12):** Personal $0, Plus $5/mo, Pro $10/mo, Premium $25/mo. No plan lists custom cardholder names or merchant descriptors, so the guide should not claim those. https://privacy.com/pricing
+- Never misstate identity during KYC.
 
 ### 2.4 Separate accounts and compartmentalization — **2/5**, free–low, legal
 - **Pattern:**
@@ -131,7 +132,7 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 ### 2.8 California DROP (Delete Act, SB 362) — **4/5 for California residents**, free, legal
 - **Status as of December 2026:**
   - The consumer platform has been live since January 1, 2026.
-  - **Since August 1, 2026, registered brokers must pull and process DROP requests at least every 45 days.** Deletion is ongoing, not a one-time event.
+  - **Since August 1, 2026, registered brokers must access DROP at least once every 45 days and process requests within 45 days of receipt, then re-delete matching data at least every 45 days** (Civ. Code 1798.99.86(c)–(d)). Deletion is ongoing, not a one-time event.
   - Brokers have up to 90 days to report status. https://privacy.ca.gov/drop/how-drop-works ; https://privacy.ca.gov/drop-for-data-brokers/
 - **How to submit:**
   - Verify California residency through the CA Identity Gateway.
@@ -141,8 +142,9 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 - **What it doesn't cover:**
   - First-party data (businesses you deal with directly).
   - Publicly available data.
-  - Data under statutory exemptions, such as FCRA-regulated credit reports and GLBA data. **[VERIFY exact exemption list in Civ. Code 1798.99.80 et seq.]**
-- **Uptake:** about 300,000 Californians signed up by June 2026, and EPIC reports more than 500,000 by late August 2026. https://privacy.ca.gov/2026/06/privacy-momentum-builds-300000-californians-sign-up-for-drop-as-registered-data-brokers-hit-a-record-high/
+  - Data and entities outside the Act. The "data broker" definition excludes entities "to the extent" covered by **FCRA, GLBA, or the Insurance Information and Privacy Protection Act**, and HIPAA/CMIA-type processing exempt under §1798.146 ([1798.99.80](https://california.public.law/codes/civil_code_section_1798.99.80)). Brokers may also keep data needed for CCPA §1798.105(d) purposes or exempt under §§1798.145–.146, but only for those purposes ([1798.99.86(c)](https://california.public.law/codes/civil_code_section_1798.99.86)).
+  - **Practical upshot:** DROP will not touch the credit bureaus' FCRA files or bank data. Use freezes (2.6) and GLBA opt-outs for those.
+- **Uptake:** about 300,000 Californians signed up by June 2026. Unconfirmed (no source URL): EPIC's report of more than 500,000 by late August 2026. https://privacy.ca.gov/2026/06/privacy-momentum-builds-300000-californians-sign-up-for-drop-as-registered-data-brokers-hit-a-record-high/
 - **Enforcement is real:**
   - **LocateSmarter**, August 11, 2026: the first joint CCPA and Delete Act action, with about $110k in fines plus the registration fee. The company had required partial SSNs to process opt-outs.
   - **Cybba**: $52,400 for failing to register. https://privacy.ca.gov/2026/08/calprivacy-brings-first-action-against-a-data-broker-under-both-the-ccpa-and-delete-act/ ; https://www.hunton.com/privacy-and-cybersecurity-law-blog/calprivacy-settles-with-two-data-brokers-over-registration-failures-and-privacy-violations
@@ -164,7 +166,7 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
   - None of these touch LexisNexis Accurint, CLEAR, or TLOxp law-enforcement products in any meaningful way.
 
 ### 2.10 Global Privacy Control (GPC) — **3/5** against web tracking and sale, free, legal
-- **It is legally binding in California.** Under the CCPA regulations (11 CCR 7025), businesses that sell or share data must treat an opt-out preference signal as a valid opt-out of sale and sharing, including for a known logged-in consumer. https://law.cornell.edu/regulations/california/11-CCR-7025
+- **It is legally binding in California.** Under the CCPA regulations (11 CCR 7025), businesses that sell or share data must treat an opt-out preference signal as a valid opt-out of sale and sharing, including for a known logged-in consumer. https://law.cornell.edu/regulations/california/11-CCR-7025 The regulation text as fetched (operative 29 Mar 2023) says "opt-out preference signal" and does not name GPC. GPC is the main signal that meets it.
 - **Enforcement:**
   - Honda: $632,500, CPPA, March 2025.
   - Todd Snyder: $345,178, CPPA, May 2025.
@@ -200,10 +202,10 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 - **Honest take:** if you qualify, this is the strongest legal address tool available. Private companies aren't required to honor it.
 
 ### 2.14 LLC or trust ownership of property and vehicles — **2/5** (California) / **3/5** (paired with an anonymous-LLC state), $70–$800+/yr in California, legal
-- **Corporate Transparency Act status:** a FinCEN interim final rule (March 26, 2025) exempted all *domestic* companies and US persons from BOI reporting. **A final rule issued in August 2026 adopted that exemption.** Only foreign companies registered to do business in the US still report. https://www.federalregister.gov/documents/2025/03/26/2025-05199/beneficial-ownership-information-reporting-requirement-revision-and-deadline-extension ; https://www.fincen.gov/news/news-releases/fincen-removes-beneficial-ownership-reporting-requirements-us-companies-and-us ; https://tax.thomsonreuters.com/news/domestic-entities-off-the-hook-for-beneficial-ownership-reporting-under-final-rule/
+- **Corporate Transparency Act status:** a FinCEN interim final rule (March 26, 2025) exempted all *domestic* companies and US persons from BOI reporting. **FinCEN's final rule, issued 11 Aug 2026 and effective 14 Aug 2026, adopted that exemption.** Domestic companies need not file, US persons need not provide BOI, and US FinCEN ID holders need not update their information (https://www.fincen.gov/boi). Only foreign companies registered to do business in the US still report, and they don't report US-person company applicants. https://www.federalregister.gov/documents/2025/03/26/2025-05199/beneficial-ownership-information-reporting-requirement-revision-and-deadline-extension ; https://www.fincen.gov/news/news-releases/fincen-removes-beneficial-ownership-reporting-requirements-us-companies-and-us ; https://tax.thomsonreuters.com/news/domestic-entities-off-the-hook-for-beneficial-ownership-reporting-under-final-rule/
 - **Limits on anonymity:**
   - California LLCs must file a Statement of Information that lists managers or members and an agent for service of process. California also charges the $800 minimum franchise tax. https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html ; https://www.sos.ca.gov/business-programs/business-entities/statements
-  - Banks still KYC the beneficial owners. Under the FinCEN CDD rule, banks collect owners at account opening, which is separate from CTA reporting. https://www.fincen.gov/resources/statutes-regulations/guidance/customer-due-diligence-requirements-financial-institutions **[VERIFY 2026 status]**
+  - Banks still KYC the beneficial owners. The FinCEN CDD rule (31 CFR 1010.230) still requires covered institutions to "identify the beneficial owner(s) of each legal entity customer at the time a new account is opened," and this is separate from CTA reporting. https://www.law.cornell.edu/cfr/text/31/1010.230 . Unconfirmed: any 2025–26 FinCEN exemptive relief on re-collection for each new account. The rule text as fetched still applies per new account.
   - Title insurance, lenders, and DMV records may still tie you to the asset.
   - A revocable living trust named something neutral, such as "the 123 Main Street Trust," keeps your name off the deed index in some counties. The trustee name may still appear.
 - **Legal line:** an entity used for privacy is legal. An entity used to hide assets from creditors or courts, or to evade tax, is not. Consult a California attorney or CPA.
@@ -218,7 +220,7 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 ### 2.16 Loyalty cards — **3/5** (skip them) / **2/5** (opt out and delete), free, legal
 - The best option is not to enroll, or to delete accounts with CCPA requests.
 - Phone-number lookup at the register links your card to your phone. Decline it, or use a separate number (see 2.18).
-- **Fake names on loyalty programs:** a loyalty sign-up is not a government or financial form. Using a nickname or pseudonym is generally not illegal absent fraud. That means no gaming referral bonuses, no multiple-account abuse, no age-restricted purchases, no pharmacy records, and nothing tied to payment cards in your real name. It may break the program's terms of service, so the risk is losing points. Because the card is usually linked to your payment card anyway, the privacy gain is small unless you pay cash. **[VERIFY: no CA statute directly on point found; this is a general-principle statement]**
+- **Fake names on loyalty programs:** a loyalty sign-up is not a government or financial form. Using a nickname or pseudonym is generally not illegal absent fraud. That means no gaming referral bonuses, no multiple-account abuse, no age-restricted purchases, no pharmacy records, and nothing tied to payment cards in your real name. It may break the program's terms of service, so the risk is losing points. Because the card is usually linked to your payment card anyway, the privacy gain is small unless you pay cash. (Unconfirmed: this is a general-principle statement; no CA statute or case on point was found.)
 
 ### 2.17 Email aliases — **4/5** against cross-merchant linking, $0–$36/yr, legal
 - **Options:**
@@ -250,7 +252,7 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 ### 3.2 Delete Act (SB 362, Civ. Code 1798.99.80 et seq.)
 - Data brokers must register annually; the 2026 registration fee was $6,000.
 - DROP processing began August 1, 2026, and brokers must check for new requests every 45 days.
-- Starting in 2028, brokers face independent audits every three years. **[VERIFY]**
+- Beginning January 1, 2028, and every three years after, brokers must undergo an independent third-party audit, provide it to CalPrivacy within five business days on request, and keep it for six years (Civ. Code 1798.99.86(e)). https://california.public.law/codes/civil_code_section_1798.99.86
 - https://privacy.ca.gov/drop-for-data-brokers/ ; https://www.gov.ca.gov/2026/08/13/icymi-california-takes-historic-action-against-data-brokers/
 
 ### 3.3 California Constitution, Art. I, §1
@@ -282,12 +284,12 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 ### 3.7 Alternate names: common-law name changes
 - California preserves the common-law right to change your name by consistent use without a court order (Code Civ. Proc. 1279.5(a)). Exceptions apply, such as for registered sex offenders and people in custody.
 - Others don't have to recognize the change. Practically, you need a court order to update the DMV, SSA, and passport records. https://law.justia.com/codes/california/code-ccp/part-3/title-8/section-1279-5/ ; https://www.oag.ca.gov/system/files/opinions/pdfs/00-205.pdf
-- **Nicknames and pseudonyms in casual commerce** (a coffee-shop name, a newsletter sign-up) are generally lawful absent intent to defraud. **[VERIFY: the fraud limit is a general common-law principle; cite a CA case before publishing]**
+- **Nicknames and pseudonyms in casual commerce** (a coffee-shop name, a newsletter sign-up) are generally lawful absent intent to defraud. (Unconfirmed: a general common-law principle; no CA case cite found yet.)
 - Inconsistent names on financial forms are not allowed.
 - Safe at Home participants can also use a confidential court name-change process (CCP 1277.5). https://www.sos.ca.gov/registries/safe-home/laws/confidential-name-change-law
 
 ### 3.8 Corporate Transparency Act
-- Domestic companies and US persons are exempt from BOI reporting under the interim final rule (March 2025), made final in August 2026.
+- Domestic companies and US persons are exempt from BOI reporting under the interim final rule (March 2025), made final on 11 Aug 2026 (effective 14 Aug 2026). https://www.fincen.gov/boi
 - This can change with Congress or new rulemaking. Recheck before publishing.
 
 ---
@@ -299,7 +301,7 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 | 1 | Cash for everyday purchases | 3 | Free | Legal (never structure) |
 | 2 | Store gift card bought with cash | 2 | Face value | Legal |
 | 3 | Reloadable/open-loop prepaid card | 1 | $3–$6 fees | Legal; KYC on reloadables |
-| 4 | Virtual cards (Privacy.com etc.) | 2 (commercial) / 0 (gov) | $0–$10/mo | Legal; KYC'd, bank-linked |
+| 4 | Virtual cards (Privacy.com etc.) | 2 (commercial) / 0 (gov) | $0–$25/mo | Legal; KYC'd, bank-linked |
 | 5 | Separate accounts / compartmentalization | 2 | Free–low | Legal |
 | 6 | Monero | 3 on-chain / 1 practical | Exchange fees | Legal to hold; tax owed; delisted widely |
 | 7 | Credit freezes (3 bureaus + Innovis, ChexSystems, NCTUE, LexisNexis) | 4 (fraud) / 1 (brokers) | Free | Legal (FCRA) |
@@ -324,12 +326,26 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
 
 ---
 
-## 5. Open items to verify before publishing
-- Current exemption list and audit timeline in Civ. Code 1798.99.80–.89 (Delete Act).
-- Whether the GPC amendments to 11 CCR 7025 that name GPC explicitly were adopted in 2026.
-- Current Privacy.com features (custom cardholder names, merchant descriptors) and pricing.
-- Google "Purchases" page behavior in 2026.
-- Contract details for TransUnion and ICE (USAspending.gov).
-- Status of CDD and beneficial-owner collection at banks after the CTA changes.
-- Kraken's global Monero status and whether KuCoin delisted it.
-- A California case cite on pseudonym use absent fraud.
+## 5. Verification log (2026-12-12)
+
+Web search was unavailable in this pass, so checks used direct fetches of primary sources only.
+
+**Confirmed**
+- CTA: the final rule was issued 11 Aug 2026 and took effect 14 Aug 2026; domestic companies and US persons are exempt (fincen.gov/boi; Thomson Reuters).
+- DROP: broker processing began 1 Aug 2026; brokers access DROP and process requests every 45 days; status reporting can take up to 90 days; required inputs are name, DOB and ZIP; the DROP ID is 8 digits; the five outcomes (privacy.ca.gov; Civ. Code 1798.99.86).
+- Delete Act audits: every three years from 1 Jan 2028.
+- Exclusions: FCRA, GLBA, IIPPA and §1798.146 (Civ. Code 1798.99.80).
+- CDD rule: beneficial-owner identification at each new account is still in 31 CFR 1010.230.
+
+**Corrected**
+- Privacy.com cost runs $0–$25/mo, not $0–$10 (row 4 and §2.3). **The rating is unchanged.** The "custom name/descriptor" claim was removed because no plan lists it.
+- GPC: 11 CCR 7025 does not name GPC (no 2026 amendment was found in the fetched text).
+- "EPIC >500k DROP sign-ups" is now marked unconfirmed (no URL).
+
+**Still open**
+- TransUnion–ICE contract on USAspending.
+- Google "Purchases" behavior in 2026.
+- Kraken global Monero status; KuCoin.
+- CA case cite on pseudonyms absent fraud.
+- Any FinCEN 2025–26 CDD exemptive relief.
+- DROP "live since 1 Jan 2026" launch date (not stated on the how-it-works page).

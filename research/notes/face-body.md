@@ -1,6 +1,6 @@
 # Ghost Kit research notes: FACE / BODY layer
 
-Compiled 2026-12-12. Every claim has a URL. Anything marked **[UNVERIFIED]** or **[GAP]** needs a second pass before it goes into the guide. The research hit its web-search budget before every item was verified. The gaps are listed at the end.
+Compiled 2026-12-12. Every claim has a URL. Anything marked "unconfirmed" or **[GAP]** needs a second pass before it goes into the guide. See the verification log at the end.
 
 **The short version:** Covering your face reduces your exposure to *face recognition*. It does not make you anonymous. Modern systems re-identify people by clothing, body and gait, tie them to phones, plates and payment, and can wait until you take the mask off. Most "anti-surveillance fashion" is either aimed at detectors from about 2012 (Viola-Jones) or is a lab attack on one specific model. The countermeasures that work best are boring: don't feed the databases, opt out where the law lets you, and limit how many cameras see you without cover.
 
@@ -27,7 +27,9 @@ Compiled 2026-12-12. Every claim has a URL. Anything marked **[UNVERIFIED]** or 
   - A November 2026 report from the DOI Inspector General made 17 recommendations on NYPD's FR policy under the POST Act. https://www.nyc.gov/assets/doi/reports/pdf/2026/35PostActFRRelease.Rpt.11.17.2026.pdf
   - History: S.T.O.P. reported in 2020 that NYPD was Clearview's largest user. https://www.stopspying.org/latest-news/2020/2/27/stop-condemns-nypd-coverup-of-clearview-ai-facial-recognition-program-new-documents-show-extensive-partnership
 - **Retail and venues.**
-  - **Rite Aid.** In December 2023 the FTC proposed a 5-year ban on facial recognition for security or surveillance. The FTC said Rite Aid's system falsely flagged customers, more often in plurality-Black and Asian communities. The order also requires deleting images and models. https://www.ftc.gov/node/82185 ; https://epic.org/ftc-targets-rite-aids-discriminatory-use-of-facial-recognition-imposes-5-year-moratorium/ **[UNVERIFIED: final court entry; it needed bankruptcy-court and district-court approval.]** https://www.ftc.gov/system/files/ftc_gov/pdf/2023190_riteaid_stipulated_order_filed.pdf
+  - **Rite Aid.** In December 2023 the FTC proposed a 5-year ban on facial recognition for security or surveillance. The FTC said Rite Aid's system falsely flagged customers, more often in plurality-Black and Asian communities. The order also requires deleting images and models. https://www.ftc.gov/node/82185 ; https://epic.org/ftc-targets-rite-aids-discriminatory-use-of-facial-recognition-imposes-5-year-moratorium/ ; https://www.ftc.gov/system/files/ftc_gov/pdf/2023190_riteaid_stipulated_order_filed.pdf
+    - The FTC case page (E.D. Pa. No. 2:23-cv-5023) lists a "Stipulated Order for Permanent Injunction and Other Relief" dated **8 March 2024** (DE019); the December 2023 version is labeled "Proposed." The page still says "Pending" and was last updated 8 March 2024. https://www.ftc.gov/legal-library/browse/cases-proceedings/2023190-rite-aid-corporation-ftc-v
+    - Unconfirmed: how the order applies after Rite Aid's later bankruptcy and store closures. Check PACER before publishing.
   - **Wegmans.** Wegmans uses FR in "a small fraction" of stores to identify previously flagged people. https://www.wegmans.com/news-media/press-releases/wegmans-statement-on-facial-recognition-technology . NYC store signs list face, eye and voice data. A 2024 pilot promised deletion; the newer notice does not. https://abc7ny.com/amp/post/signs-brooklyn-manhattan-wegmans-stores-say-biometric-data-kept-increase-security/18353322/ ; https://www.cbsnews.com/newyork/news/wegmans-facial-recognition-software-new-york-city
   - **Madison Square Garden.** MSG used FR to enforce an "attorney exclusion list" against lawyers at firms suing it. https://fortune.com/2023/01/26/msg-facial-recognition-software-lawyer-ban-james-dolan-new-york-ag-letitia-james . A federal judge dismissed the class action under the NYC biometric law (2024). https://law360.com/amp/articles/1834922 . A NY appeals court let MSG keep banning those lawyers. https://www.fox5ny.com/news/madison-square-garden-lawyer-ban-james-dolan-larry-hutcher-msg
 - **Airports.**
@@ -65,12 +67,12 @@ Ratings are against **modern deployed systems in 2026**, not lab conditions. 5/5
 | **Face-search opt-outs (PimEyes, FaceCheck.ID, Clearview)** | **2–3/5** | Free (PimEyes wants an ID scan) | Legal | See §4 | Per engine, and possibly not permanent (re-scraping). Clearview opt-out is limited by state. |
 | **Airport opt-outs (TSA photo, CBP for US citizens)** | **4/5** for that encounter | Free; may add a little time | Legal; TSA says no penalty | TSA factsheet; CBP | Agents sometimes push back (AJL report). Not available to non-citizens under the 2025 CBP rule. |
 | **Avoidance (routes, venues known to use FR, e.g. MSG, Wegmans NYC)** | **3/5** | Time | Legal | NYC signage law (§3.5) tells you where FR is used | Signage only exists where law forces it (NYC, Monroe County). |
-| **Surgical / N95 mask alone** | **2/5** | ~$1 | NY: legal; a crime only if worn while committing/fleeing a Class A misdemeanor or higher. Nassau County: banned except health/religious. CA: legal; PC 185 only bites if worn to evade ID during a crime | NIST 8311 → 8331: best algorithms 2.4–5% error masked | Algorithms adapted after 2020. Masks still reduce detection and quality, but don't rely on them. |
-| **Mask + brimmed hat + sunglasses (combined occlusion)** | **3/5** vs FR; **1/5** vs re-ID | ~$30 | Same as masks; NC, GA and VA laws are stricter (§3) | No benchmark for combined occlusion **[reasoning]**; FIVE: look-down angle and non-frontal faces are hard | Strongest *practical* face defense. Makes you conspicuous and does nothing about clothing or gait re-ID. |
+| **Surgical / N95 mask alone** | **2/5** | ~$1 | NY: legal; a crime only if worn while committing/fleeing a Class A misdemeanor or higher. Nassau County: banned except health/religious. CA: legal; PC 185 only bites if worn to evade ID during a crime. VA (outside NY/CA): Class 6 felony if worn *with intent to conceal identity*; the medical exception requires physician advice plus an affidavit | NIST 8311 → 8331: best algorithms 2.4–5% error masked | Algorithms adapted after 2020. Masks still reduce detection and quality, but don't rely on them. |
+| **Mask + brimmed hat + sunglasses (combined occlusion)** | **3/5** vs FR; **1/5** vs re-ID | ~$30 | Same as masks; NC, GA and VA laws are stricter (§3). In VA, a hat-mask-glasses combination worn to avoid ID is squarely the Class 6 felony | No benchmark for combined occlusion **[reasoning]**; FIVE: look-down angle and non-frontal faces are hard | Strongest *practical* face defense. Makes you conspicuous and does nothing about clothing or gait re-ID. |
 | **Balaclava / full face covering** | **3–4/5** vs FR | ~$15 | Riskiest legally: Nassau ban; VA felony; GA/NC intent rules; police may approach you | Removes most face pixels **[reasoning]** | Highly conspicuous. Re-ID then just follows your outfit back to where you unmasked. |
 | **Brimmed hat / hood vs overhead cameras** | **2/5** | ~$20 | Legal | NIST FIVE 2024: high look-down angle is a challenge | Useful against ceiling and pole cameras; useless against eye-level doorbells, body cams and kiosks. |
 | **Ordinary sunglasses** | **1/5** | ~$20 | Legal | Periocular region matters more once masks are worn; no strong evidence sunglasses alone defeat modern FR **[GAP]** | Adds to other measures; weak alone. |
-| **IR-reflective glasses (Reflectacles Ghost/Phantom)** | **2/5** overall: high vs IR-illuminated night cameras and IR face unlock, near zero vs visible-light daytime CCTV | ~$150+ **[UNVERIFIED price]** | Legal | Vendor claims only: works in low light against IR cameras and blocks Face ID. No visible-light claim. https://www.reflectacles.com/frame-info . IPVM tested a different IR-blocking brand against 5 video FR systems: "don't work"; most CCTV uses visible light by day and IR only at night. https://ipvm.com/reports/face-recognition-blocking-glasses-tested ; summary https://www.biometricupdate.com/201909/reflectacles-develops-eyewear-to-bypass-facial-recognition-systems | No independent test of Reflectacles found. Ghost also reflects visible light (camera flash), so it's conspicuous. |
+| **IR-reflective glasses (Reflectacles Ghost/Phantom)** | **2/5** overall: high vs IR-illuminated night cameras and IR face unlock, near zero vs visible-light daytime CCTV | ~$208 (Ghost frame, vendor site 2026-12-12: https://www.reflectacles.com/order/ghost) | Legal | Vendor claims only: works in low light against IR cameras and blocks Face ID. No visible-light claim. https://www.reflectacles.com/frame-info . IPVM tested a different IR-blocking brand against 5 video FR systems: "don't work"; most CCTV uses visible light by day and IR only at night. https://ipvm.com/reports/face-recognition-blocking-glasses-tested ; summary https://www.biometricupdate.com/201909/reflectacles-develops-eyewear-to-bypass-facial-recognition-systems | No independent test of Reflectacles found. Ghost also reflects visible light (camera flash), so it's conspicuous. |
 | **IR LED hat / "Privacy Visor"** | **1–2/5** | DIY ~$20 | Legal; may draw attention | NII Privacy Visor (2012–13) defeated **Viola-Jones** detection at 1–22 m. https://www.nii.ac.jp/userimg/press_20121212e.pdf . Never commercialized; never tested vs DNNs | Daytime cameras with IR-cut filters likely ignore near-IR **[reasoning, unverified]**. Possible effect at night on IR cameras only. |
 | **CV Dazzle makeup / hairstyles** | **1/5** | ~$20 | Legal | Designed against Viola-Jones. The artist himself says the patterns "are not designed to work, nor have they been tested against" other algorithms. https://adam.harvey.studio/cvdazzle/ ; https://harvey.studio/hyperface . Deep detectors find faces despite occlusion: https://ar5iv.labs.arxiv.org/html/1608.02128 | Art project. Extremely conspicuous to humans. |
 | **Adversarial clothing / patches (Adversarial T-shirt, UMD "Invisibility Cloak," Cap_able)** | **1/5** | $50–$300 (Cap_able ~$246 reported) | Legal | Adversarial T-shirt: 57% physical success vs **YOLOv2 only**. https://arxiv.org/abs/1910.11099 . UMD: patterns trained per detector, physical clothing weaker than digital. https://arxiv.org/abs/1910.14667 . Cap_able: about 60% (or "60–90%") vs YOLO, self-reported. https://therecord.media/facial-recognitions-latest-foe-italian-knitwear/ | Model-specific, sensitive to angle and lighting, and targets *person detection*, not face ID. Patterned clothing is also a great re-ID feature. |
@@ -91,7 +93,7 @@ Ratings are against **modern deployed systems in 2026**, not lab conditions. 5/5
 - **FY2026 budget (signed 2025-05-09):**
   - A new **Class B misdemeanor** for wearing a mask to conceal identity while committing, or fleeing from, a **Class A misdemeanor or higher**. It can only be charged together with that underlying crime. https://www.governor.ny.gov/news/governor-hochul-signs-legislation-fight-crime-and-keep-new-yorkers-safe-part-fy-2026-budget ; https://www.amny.com/news/hochul-lawmakers-public-mask-restrictions-budget-2025/
   - The proposed standalone **"masked harassment" crime was DROPPED** from the final deal. https://prismreports.org/2025/05/05/new-york-mask-ban-crime/ . Standalone bills (S3070/A3133 masked harassment, S723 deceptive mask, S6746 protest concealment) were introduced; no enactment found. https://www.nysenate.gov/legislation/bills/2025/A3133
-  - **[UNVERIFIED: exact Penal Law section number and exemption text of the 2025 offense.]**
+  - Unconfirmed: the Penal Law section number and any exemption text. The Governor's release and amNY give only the class (B misdemeanor) and the trigger (committing or fleeing a Class A misdemeanor or higher); amNY says it is "not an outright ban on masks." It is not in Penal Law Article 240 (section list checked: https://www.nysenate.gov/legislation/laws/PEN/P3TNA240).
 - **2026:** NY banned masks for **law enforcement** (state, local, federal) when interacting with the public, signed in late May 2026. DHS says it won't comply, and litigation is expected. https://news.bloomberglaw.com/new-york-brief/ny-bans-masked-ice-agents-limits-local-immigration-cooperation ; https://governor.ny.gov/news/icymi-governor-hochul-and-attorney-general-james-sue-defend-new-community-safety-laws
 - **Nassau County "Mask Transparency Act" (2024):** a misdemeanor to wear a face covering in public to conceal identity, with health and religious exceptions. A federal ADA/constitutional challenge was **dismissed** in September 2024 for lack of standing, because of the exemptions. https://abcnews.go.com/Health/wireStory/federal-lawsuit-challenging-mask-ban-suburban-new-york-114170364 ; https://clearinghouse.net/case/45726/ . NYCLU know-your-rights: https://www.nyclu.org/resources/know-your-rights/your-rights-to-wear-a-mask-in-public-in-nassau-county . **No later ruling found; treat the ban as in force.**
 - **NYC biometric law (Admin Code §22-1201 et seq., 2021):**
@@ -103,7 +105,7 @@ Ratings are against **modern deployed systems in 2026**, not lab conditions. 5/5
 
 ### 3.2 California
 - **Penal Code §185:** a misdemeanor to wear a mask or disguise to evade "discovery, recognition, or identification in the commission of any public offense," or to escape after a charge, arrest or conviction. Simply wearing a mask is **legal**. The broader old PC 650a was struck down in *Ghafari v. Municipal Court* (1978). https://california.public.law/codes/penal_code_section_185 ; https://www.shouselaw.com/ca/defense/penal-code/185/
-- **SB 627 "No Secret Police Act" (2025, PC 185.5):** applies to **officers**, not the public. A federal judge (C.D. Cal., Snyder) **preliminarily enjoined the mask ban as applied to federal agents**, because it exempted state officers and so discriminated against federal ones. The companion SB 805 ID law survived. A 9th Circuit administrative injunction against SB 805 was reported in February 2026; the appeal is pending. https://www.cbsnews.com/news/judge-blocks-californias-ban-on-federal-agents-wearing-masks ; https://laist.com/news/judge-temporarily-blocks-california-ban-on-masked-federal-immigration-agents **[UNVERIFIED: current 9th Cir. status]**
+- **SB 627 "No Secret Police Act" (2025, PC 185.5):** applies to **officers**, not the public. A federal judge (C.D. Cal., Snyder) **preliminarily enjoined the mask ban as applied to federal agents**, because it exempted state officers and so discriminated against federal ones. The companion SB 805 ID law survived. https://www.cbsnews.com/news/judge-blocks-californias-ban-on-federal-agents-wearing-masks ; https://laist.com/news/judge-temporarily-blocks-california-ban-on-masked-federal-immigration-agents . Unconfirmed: a 9th Circuit administrative injunction against SB 805 reported in February 2026, and the current appeal status. None of this changes the public's position under PC 185.
 - **CCPA/CPRA:** biometric data processed to identify you is "sensitive personal information." You have the right to know, delete (§1798.105) and limit use (§1798.121). https://oag.ca.gov/privacy/ccpa ; statute: https://cppa.ca.gov/regulations/pdf/20260101_ccpa_statute.pdf
 - **San Francisco (2019):** bans city agencies, including police, from using FR. It does not cover private or federal use. Amended in December 2019 to allow Face ID devices. https://techcrunch.com/2019/05/14/san-francisco-facial-recognition-ban/amp/ ; https://www.engadget.com/2019-12-22-san-francisco-amends-facial-recognition-ban-to-allow-iphones.html
 
@@ -114,8 +116,10 @@ Ratings are against **modern deployed systems in 2026**, not lab conditions. 5/5
   - Requires removal on officer request in some circumstances.
   - https://canons.sog.unc.edu/blog/2024/05/16/wearing-medical-masks-in-public/ ; https://lrs.sog.unc.edu/billsum/h-237-2023-2024-2
 - **Georgia (O.C.G.A. §16-11-38):** a misdemeanor to wear a mask concealing identity in public. Narrowed in *State v. Miller* (1990) to masking where the wearer knows or should know it causes reasonable fear of intimidation or violence. Has holiday, theatrical and safety exceptions. https://law.justia.com/codes/georgia/2022/title-16/chapter-11/article-2/section-16-11-38 ; https://law.justia.com/cases/georgia/supreme-court/1990/s90a1172-1.html
-- **Virginia (§18.2-422):** wearing a mask with intent to conceal identity, age over 16, is a **Class 6 felony**, with exceptions (including medical). https://law.lis.virginia.gov/vacode/title18.2/chapter9/section18.2-422/ . SB 352 (approved 2026-05-20) amended it regarding law-enforcement face coverings. **[UNVERIFIED: details]** https://vsp.es.virginia.gov/wp-content/uploads/2026/06/2026-SELECTED-ACTS-book-FINAL.docx
-- **Alabama (§13A-11-9(a)(4)):** described as banning masks in public with exceptions such as holiday costumes and occupational gear. Sources conflict. https://manhattan.institute/article/model-legislation-to-modernize-anti-kkk-masking-laws-for-intimidating-protesters **[UNVERIFIED: current text and penalty]**
+- **Virginia (§18.2-422):** for anyone over 16, wearing a mask in public (or on private property without written consent) **with intent to conceal identity** is a **Class 6 felony**. https://law.lis.virginia.gov/vacode/title18.2/chapter9/section18.2-422/
+  - The exceptions are narrow: traditional holiday costumes, protective masks for safety at work or in other activities, theater and masquerade balls, and medical masks **only "upon the advice of a licensed physician or osteopath" with an affidavit**, or under a Governor's emergency declaration that expressly waives the section. There is no general "I'm wearing it for my health" exception.
+  - **2026 changes (HB 1482 / SB 352, 2026 cc. 1131–1132):** these added new §19.2-83.6:2, which bars **law-enforcement officers (including federal)** from wearing face coverings on duty. It has exceptions (N95 or surgical masks, hazards, SWAT, undercover units), requires a visible name or ID number, and makes violation a Class 1 misdemeanor unless the agency has a model-based policy. §18.2-422 now opens "Except as otherwise provided in § 19.2-83.6:2." Nothing in the fetched text changes the rule for the public. https://law.lis.virginia.gov/vacode/title19.2/chapter7/section19.2-83.6:2/
+- **Alabama (§13A-11-9(a)(4)):** unconfirmed. Secondary sources describe it as banning masks in public (as a form of loitering), with exceptions such as holiday costumes and occupational gear, and they conflict. The official code site renders client-side and Justia returned 403, so the current text and penalty could not be checked. Do not publish specifics. https://manhattan.institute/article/model-legislation-to-modernize-anti-kkk-masking-laws-for-intimidating-protesters
 - **State-by-state tracker** (advocacy source): https://thesicktimes.org/mask-bans-and-proposed-bans-by-state/
 
 ### 3.4 Biometric privacy laws that give you leverage
@@ -129,7 +133,10 @@ Ratings are against **modern deployed systems in 2026**, not lab conditions. 5/5
 ## 4. Opt-outs (how-to)
 
 - **Clearview AI**
-  - Requests go through https://www.clearview.ai/privacy/requests (OneTrust webform). It covers access, deletion and opt-out for residents of states with privacy laws. One guide lists CA, CO, CT, DE, IA, KY, MN, MT, NE, NH and UT, plus an Illinois-specific opt-out. **[UNVERIFIED list; check the live page]** https://www.privacyon.com/blog/how-to-opt-out-of-clearview-ai
+  - Requests go through https://www.clearview.ai/privacy/requests (OneTrust webform). The live page (checked 2026-12-12) lists **CA, CO, CT, DE, IA, KY, MN, MT, NE, NH, UT and VA**, plus an **Illinois opt-out from search results**. https://www.clearview.ai/privacy-and-requests
+    - CA gets access, delete, do-not-sell/share, correct and limit sensitive PI.
+    - VA and the other listed states get access, delete, do-not-sell, correct and opt-out of profiling, plus appeal (UT has no profiling opt-out or appeal).
+    - Illinois privacy contact: privacy-requests@clearview.ai.
   - California route via the data broker registry: https://oag.ca.gov/data-broker/registration/185841
   - Illinois: required by the ACLU settlement. https://aclu.org/press-releases/big-win-settlement-ensures-clearview-ai-complies-with-groundbreaking-illinois
   - Residents of other states: email privacy@clearview.ai (some guides list privacy-requests@). Clearview has no legal duty to comply. https://joindeleteme.com/opt-out-guides/clearview-ai-opt-out-guide/
@@ -151,13 +158,32 @@ Ratings are against **modern deployed systems in 2026**, not lab conditions. 5/5
 
 ---
 
-## 5. Open gaps (verify before publishing)
-1. The NY 2025 masked-crime statute: section number and exemption text.
-2. Current NIST FRTE 1:N best FNIR (2026-03-30 report), and any NIST data on real physical masks or combined occlusion.
-3. Final court entry of the FTC Rite Aid order.
-4. Independent test of Reflectacles; price.
-5. Current Clearview database size and current state list for opt-out.
-6. Alabama §13A-11-9 current text; Virginia SB 352 (2026) details; Georgia penalty.
-7. Outcome of the Edmonton Axon body-cam FR pilot; any US body-cam FR rollout.
-8. Current status of the 9th Circuit appeal on SB 627 / SB 805.
-9. Physical adversarial attacks on face *recognition* (e.g., Sharif 2016 eyeglasses, AdvHat). Not retrieved before the search budget ran out.
+## 5. Verification log (2026-12-12)
+
+Web search was unavailable in this pass, so checks used direct fetches of primary sources only.
+
+**Confirmed**
+- Clearview opt-out states (live page).
+- Virginia §18.2-422 text and penalty.
+- Virginia SB 352 / HB 1482 (2026): an officer mask ban in §19.2-83.6:2, not a change for the public.
+- FTC Rite Aid stipulated order dated 8 Mar 2024 on the FTC case page (E.D. Pa. 2:23-cv-5023).
+- Reflectacles vendor claims; Ghost price $208.
+
+**Corrected**
+- Clearview state list now includes **VA**.
+- The Virginia medical exception is narrow (physician advice plus affidavit), not a general health exception. The mask rows in the §2 table were updated to flag this. **Ratings are unchanged; the legality text changed.**
+- Reflectacles price changed from "~$150+" to $208.
+
+**Hedged as unconfirmed**
+- NY 2025 mask offense: the section number is still unknown (it is not in PL Art. 240).
+- Alabama §13A-11-9 text.
+- 9th Cir. SB 805 status.
+- Rite Aid order after its bankruptcy.
+
+**Still open**
+- NIST FRTE current best FNIR, and any physical-mask or combined-occlusion data.
+- Independent Reflectacles test.
+- Clearview database size.
+- Georgia penalty.
+- Edmonton pilot outcome and US body-cam FR.
+- Physical adversarial attacks on face recognition (Sharif 2016, AdvHat).

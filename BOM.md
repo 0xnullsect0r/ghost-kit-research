@@ -37,7 +37,7 @@ Legend: ★ = core (buy first) · ○ = optional · ✗ = skip (doesn't work or 
 | ○ | Second number (JMP.chat or a prepaid line) for merchants and 2FA | $0–$15/mo | Phone | 3/5 | |
 | ○ | Toll-transponder shield bag (usually free from the toll agency) | $0–$10 | Vehicle | 2/5 | |
 | ○ | Bicycle / transit card | varies | Vehicle | 4/5 | Taking the car out of a trip removes it from ALPR |
-| ○ | IR-reflective glasses (e.g. Reflectacles) | ~$150 (unverified) | Face/body | 2/5 | **Night / IR cameras only.** Independent testing found them ineffective against daytime face recognition |
+| ○ | IR-reflective glasses (e.g. Reflectacles) | ~$208 | Face/body | 2/5 | **Night / IR cameras only.** Independent testing found them ineffective against daytime face recognition |
 | ✗ | CV Dazzle makeup, "adversarial" clothing | $20–$300 | Face/body | 1/5 | Works only against specific old models, and makes you more memorable |
 | ✗ | License plate covers, sprays, tints, flippers, "anti-ALPR" films | — | Vehicle | — | **Illegal in CA** (Veh. Code 5201, 5201.1 as amended by AB 1085, eff. 2026-01-01) and many states. Defeated by IR illumination and vehicle fingerprinting anyway |
 | ✗ | Cell, GPS or Wi-Fi jammers | — | Phone | — | **Federal crime** (47 U.S.C. 302a, 333). Also endangers 911 calls |

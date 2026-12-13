@@ -1,6 +1,6 @@
 # Vehicle layer: ALPR and car tracking — research notes
 
-*Researched 2026-12-12. Every claim has a URL. Where a claim comes from one secondary source, memory, or a vendor's own marketing, it is flagged. Items marked **[UNVERIFIED]** were not checked against a primary source. A fact-check pass on 2026-12-12 resolved the legal items it could reach; see the verification log in §7.*
+*Researched 2026-12-12. Every claim has a URL. Where a claim comes from one secondary source, memory, or a vendor's own marketing, it is flagged. Items marked "unconfirmed" were not checked against a primary source. A fact-check pass on 2026-12-12 resolved the legal items it could reach; see the verification log in §7.*
 
 ---
 
@@ -19,7 +19,7 @@
 
 **Products**
 - **Falcon** is the flagship fixed LPR camera. It is solar-capable, motion-activated, uploads over LTE and is marketed as "infrastructure free" ([Flock Falcon blog](https://www.flocksafety.com/blog/ow-your-agency-can-benefit-from-the-flock-safety-falcon-camera), [Flock LPR products](https://www.flocksafety.com/products/flock-cameras)).
-- The product line also includes **Falcon SR** ([Flock](https://www.flocksafety.com/devices/falcon-sr)) and **Falcon Flex** ([TrustRadius listing](https://www.trustradius.com/products/flock-safety-falcon-flex/details)). Flex is a smaller, repositionable unit **[form factor UNVERIFIED]**.
+- The product line also includes **Falcon SR** ([Flock](https://www.flocksafety.com/devices/falcon-sr)) and **Falcon Flex** ([TrustRadius listing](https://www.trustradius.com/products/flock-safety-falcon-flex/details)). Unconfirmed: Flex is a smaller, repositionable unit.
 - **Condor** is a PTZ/video camera, including a **Solar Condor** ([TechCrunch](https://techcrunch.com/2024/05/16/oh-great-i-feel-safer-already/), [Flock Falcon/Condor bundles](https://flocksafety.com/devices/falcon-condor-video-bundles)).
 - **"Sparrow":** I found no source for a Flock product with this name. Treat it as unconfirmed and do not publish it.
 - **Raven**, renamed **"Audio Detection"** in 2026, is an acoustic sensor. It flags gunshots, fireworks, crashes and "sideshows" and processes audio on-device in about 5-second windows ([Flock: how audio detection works](https://www.flocksafety.com/blog/how-flocks-audio-detection-works)).
@@ -34,7 +34,7 @@
 - A black, rectangular, shoebox-sized camera on a dedicated pole, usually a thin black or gray pole. It is often paired with a **small solar panel** mounted above and a battery box.
 - Mounted about 8–12 ft up and aimed down the lane at rear plates.
 - Older teardowns show a **5 MP fixed 16 mm lens with IR-cut filter and IR LEDs**, a 205 Wh Li-ion pack, and a connector for an external solar panel ([CEHRP teardown](https://www.cehrp.org/dissection-of-flock-safety-camera/)).
-- The pole and form-factor description is from general observation and DeFlock photo galleries **[visual description UNVERIFIED against a primary spec sheet]**. Use DeFlock's photo IDs when writing the guide.
+- Unconfirmed: the pole and form-factor description comes from general observation and DeFlock photo galleries, not a spec sheet. Use DeFlock's photo IDs when writing the guide.
 
 **Connectivity**
 - **LTE.** An older unit had a NimbeLink Skywire Cat-1 modem (Sierra Wireless/AT&T-labeled module) ([CEHRP](https://www.cehrp.org/dissection-of-flock-safety-camera/)).
@@ -83,7 +83,7 @@
   - Police can subscribe to DRN's commercial detections through Vigilant. The flow is one-way: commercial data goes to police, police data does not go back ([Vigilant/MVTRAC PR](https://prnewswire.com/news-releases/vigilant-solutions-bolsters-commercial-lpr-database-through-agreement-with-mvtrac-300086183.html), [Techdirt on CBP access](https://www.techdirt.com/articles/20200718/21155444924/cbp-has-access-to-billions-license-plate-images-collected-private-companies.shtml?cid=239)).
   - ICE has had access ([Gizmodo](https://gizmodo.com/thousands-of-ice-employees-have-access-to-massive-nati-1833279720)).
   - Scale figures are from 2015–2020. No current total was found.
-- **Physical cues:** police cars carry trunk- or roof-mounted camera pods (Vigilant "Reaper HD" mobile systems). Repo trucks are often unmarked pickups or tow trucks with small roof or light-bar camera pods. Fixed units go on poles or traffic-signal arms ([Motorola LPR brochure](https://www.motorolasolutions.com:443/content/dam/msi/docs/products/license-plate-recognition-systems/lpr_brochure.pdf)). Visual specifics are **[UNVERIFIED]**.
+- **Physical cues:** police cars carry trunk- or roof-mounted camera pods (Vigilant "Reaper HD" mobile systems). Repo trucks are often unmarked pickups or tow trucks with small roof or light-bar camera pods. Fixed units go on poles or traffic-signal arms ([Motorola LPR brochure](https://www.motorolasolutions.com:443/content/dam/msi/docs/products/license-plate-recognition-systems/lpr_brochure.pdf)). Unconfirmed: the repo-truck visual specifics.
 - **Retention:** set by the agency for LEARN. The DRN commercial data has historically been kept indefinitely according to press reports ([Techdirt](https://www.techdirt.com/tag/license-plate-photos/)).
 - **Takeaway:** a car parked on a street or in an apartment lot gets scanned by passing repo trucks. This private data is **not covered by SB 34's public-agency sharing limits** in the same way, and police can buy access to it.
 
@@ -96,7 +96,7 @@
   - Antioch CA approved 55 fixed Axon ALPR sites.
   - Source: [Newsweek](https://www.newsweek.com/map-shows-cities-deploying-axon-cameras-flock-backlash-grows-12415569).
   - ACLU warns that switching vendors does not fix the problem (same source).
-- **Physical cues:** an in-car unit behind the windshield, not externally visible as distinct from a dash cam. Axon fixed-ALPR form factor **[UNVERIFIED]**.
+- **Physical cues:** an in-car unit behind the windshield, not externally visible as distinct from a dash cam. Axon fixed-ALPR form factor: not found.
 
 ### 1.4 Genetec AutoVu
 - **SharpZ3** is a mobile, vehicle-mounted unit with up to 4 HD ALPR cameras on one base. It does edge processing with vehicle **type, color and plate-origin** analytics ([Genetec](https://www.genetec.com/autoVu), [SharpZ3 OS release](https://www.genetec.com/product-releases/sharpz3-os-13-8-0)).
@@ -111,7 +111,7 @@
 
 ### 1.6 Leonardo / ELSAG
 - Leonardo still sells ELSAG ALPR in the US through **Leonardo US Cyber and Security Solutions, LLC**, formerly Selex ES. Products include the Mobile Plate Hunter (mobile, neural-net) and Street Sentry (fixed) ([Leonardo US ALPR](https://www.leonardocompany-us.com/lpr/about-us), [product catalog](https://www.leonardocompany-us.com/hubfs/LPR/LPR-Product-Sheets/US/ELSAG-LPR-Product-Catalog-us.pdf), [Street Sentry](https://www.leonardocompany-us.com/hubfs/LPR/LPR-Product-Sheets/US/Street-Sentry-us.pdf)).
-- Common on CHP and sheriff patrol cars: twin or triple cylindrical camera pods on the trunk or roof **[visual UNVERIFIED]**.
+- Unconfirmed: common on CHP and sheriff patrol cars as twin or triple cylindrical camera pods on the trunk or roof.
 
 ### 1.7 Neology / PIPS
 - **PIPS Technology** is a Neology business. It makes the IRIS fixed ALPR camera (4–40 m capture range, fixed or motorized zoom) and PAGIS LE software ([Officer.com PIPS IRIS](https://www.officer.com/command-hq/technology/traffic/lpr-license-plate-recognition/product/21036490/pips-technology-automatic-number-plate-recognition-anpr-systems-a-neology-inc-business-pips-iris-automatic-numberlicense-plate-recognition-camera-solution)).
@@ -286,10 +286,10 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 - **Effectiveness: 4/5** if actually done.
 - **Cost:** a dealer labor fee, if they'll do it. **Legality:** it's your property, and no US statute requires a working TCU.
 - **Caveats:**
-  - Loses automatic crash notification and SOS. The US has no EU-style eCall mandate **[UNVERIFIED]**.
+  - Loses automatic crash notification and SOS. Unconfirmed: the US has no EU-style eCall mandate.
   - May lose OTA safety-recall updates. Many recalls are now delivered over the air, so you must take the car to a dealer.
   - May lose remote unlock and app features.
-  - Possible warranty disputes, though Magnuson-Moss requires the manufacturer to show the modification caused the defect **[UNVERIFIED]**.
+  - Possible warranty disputes. Unconfirmed: Magnuson-Moss puts the burden on the manufacturer to show the modification caused the defect.
   - Some cars throw warnings, and the module may share a fuse with Bluetooth or audio ([PriusChat anecdote](https://priuschat.com/goto/post?id=3612434)).
   - This guide does not give DIY removal instructions.
 
@@ -300,16 +300,16 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 **d) Don't pair your phone or sync contacts with the infotainment system; use a rental-free / guest profile**
 - **Effectiveness: 2/5.** Infotainment stores call logs, contacts and texts, which forensic tools extract. This does nothing about the TCU's location reporting.
 - **Cost:** free. **Legality:** legal.
-- Forensic-extraction vendor claims (e.g., Berla iVe) are **[UNVERIFIED — no source fetched]**.
+- Unconfirmed: forensic-extraction vendor claims (e.g., Berla iVe); no source fetched.
 
 **e) Phone-as-key / app-based features (Tesla, BMW, Hyundai Digital Key, etc.)**
-- **Effectiveness: 0/5** for privacy. They require the cloud account and constant location linkage, so avoid them if privacy is the goal **[general; no source fetched]**.
+- **Effectiveness: 0/5** for privacy. They require the cloud account and constant location linkage, so avoid them if privacy is the goal (general reasoning; no source).
 
 ### 4.3 Insurance telematics (dongles and apps)
 - Progressive Snapshot, State Farm Drive Safe & Save, Allstate Drivewise and similar programs log speed, braking, time of day, and often GPS.
 - Allstate/Arity allegedly also collected driving data via third-party apps, *without* any insurance enrollment ([Texas AG](https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-sues-allstate-and-arity-unlawfully-collecting-using-and-selling-over-45), [The Register](https://www.theregister.com/2025/01/14/allstate_accused_of_paying_app/)).
 - **Countermeasure: don't enroll; audit phone apps for driving-detection SDKs; deny "Motion & Fitness" and background location.** Effectiveness 3/5, cost free (you forgo discounts), legal.
-- **Also:** request your LexisNexis consumer disclosure report (LexisNexis Risk Solutions consumer portal) and Verisk report to see what insurers have on you **[portal URL not fetched]**.
+- **Also:** request your LexisNexis consumer disclosure report (LexisNexis Risk Solutions consumer portal) and Verisk report to see what insurers have on you (portal URL not fetched).
 
 ### 4.4 Toll transponders (FasTrak / E-ZPass)
 - Every toll gantry, and some non-toll readers, log the transponder ID and time. Pay-by-plate means ALPR is used anyway on toll roads.
@@ -318,7 +318,7 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 - **Countermeasures:**
   - Keep the transponder in a Mylar bag when not on toll roads: effectiveness 2/5, about $5, legal. It doesn't help on the toll road itself.
   - Pay cash where possible (rare in CA now): effectiveness 1/5, since pay-by-plate still reads the plate.
-  - An anonymous prepaid FasTrak account is sometimes possible: **[UNVERIFIED]**.
+  - Unconfirmed: an anonymous prepaid FasTrak account is sometimes possible.
 
 ### 4.5 TPMS (tire-pressure sensors)
 - Each sensor broadcasts a **fixed, unencrypted ID** (315 MHz in the US). IMDEA researchers used about $100 receivers to capture more than 20,000 vehicles over 10 weeks, at ranges over 50 m. That is enough to re-identify cars without plates.
@@ -327,14 +327,18 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 - No evidence was found of police or commercial TPMS tracking networks in the US as of Dec 2026. Today it's a research and stalker-grade risk.
 
 ### 4.6 Bluetooth and Wi-Fi from the car itself
-- Infotainment units, dash cams, and phones-in-car beacon BT and Wi-Fi. Road-traffic sensors (e.g., BlueTOAD-type travel-time systems) log MAC addresses **[UNVERIFIED in this pass]**.
+- Infotainment units, dash cams, and phones-in-car beacon BT and Wi-Fi. Road-traffic sensors (e.g., BlueTOAD-type travel-time systems) log MAC addresses (unconfirmed).
 - Modern phones randomize MACs; many head units don't.
 - **Countermeasure:** turn off car Wi-Fi hotspot and discoverability. Effectiveness 1/5, free, legal.
 
 ### 4.7 Digital license plates (Reviver, CA)
 - AB 984 (2022) legalized digital plates but restricted GPS to fleet vehicles.
-- **AB 3138 (Ch. 756, Stats. 2024)**, signed 27 Sept 2024, removed that restriction. It allows vehicle-location technology in digital plates for passenger cars, owner-enabled, with options starting around 2027 per secondary reports ([EFF](https://www.eff.org/deeplinks/2024/08/digital-license-plates-and-deal-never-had-chance), [CalMatters Digital Democracy](https://calmatters.digitaldemocracy.org/bills/ca_202320240ab3138), [Senate Judiciary analysis](https://sjud.senate.ca.gov/media/1565)).
-- The Assembly analysis of AB 984 described owner on/off control and a permanent, nonreversible disable option ([Assembly analysis](https://apcp.assembly.ca.gov/media/755)).
+- **AB 3138 (2024, Wilson)**, pushed by Reviver, removed that restriction ([EFF](https://www.eff.org/deeplinks/2024/08/digital-license-plates-and-deal-never-had-chance), [Senate Judiciary analysis](https://sjud.senate.ca.gov/media/1565)). Chapter number and signing date unconfirmed (leginfo and CalMatters returned 403).
+- **Current law, VC 4854(a)(2)–(3)** ([VC 4854](https://california.public.law/codes/vehicle_code_section_4854)):
+  - Location tech is still limited to fleet, commercial and occupational-license vehicles for now, but **"any vehicle may be offered an alternative device that includes vehicle location technology" starting 1 Jan 2027.**
+  - The tracking must be capable of **permanent, nonreversible disabling**, and of manual on/off by the driver from inside the car, with no app, password or login needed.
+  - Once disabled from inside the car, only someone inside the car can re-enable it. The owner, manufacturer, DMV or anyone else may not re-enable it remotely.
+  - The plate must show a visual indicator when tracking is active.
 - **Security history:** researchers were able to track GPS location of every Reviver plate and change displays, e.g. to mark cars as stolen ([KBB](https://www.kbb.com/car-news/hackers-track-cars-through-californias-digital-license-plates), [EFF](https://www.eff.org/deeplinks/2024/08/digital-license-plates-and-deal-never-had-chance)).
 - **Advice:** don't buy a digital plate. If you have one, use the permanent location-disable option. Effectiveness of avoiding one: 5/5 for that specific vector; cost is free (saves about $20/month).
 
@@ -368,7 +372,7 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 - **SB 34 does not restrict private ALPR operators from selling to private parties** in the same way. DRN-style data and HOA or retail Flock cameras are "ALPR operators" subject to the policy and security rules, but .55's sharing ban applies to *public agencies* only.
 - **Plate-obscuring law:** VC 5201 and 5201.1 (see §3.6). As of 1 Jan 2026, using an ALPR-defeating device is a $250 per-violation offense for drivers.
 - **DMV records:** CA DMV home addresses are confidential under VC 1808.21, and federal DPPA (18 U.S.C. §2721) limits DMV data disclosure. Both have broad exceptions for law enforcement, insurers, and towing or repossession ([DPPA](https://www.law.cornell.edu/uscode/text/18/2721); unconfirmed: DPPA exception list and VC 1808.21 not fetched in the fact-check pass). ALPR plus DMV lookup is how a plate becomes a name.
-- **Digital plates:** AB 3138 (2024) allows location tracking (see §4.7).
+- **Digital plates:** AB 3138 (2024) allows location tracking in digital plates on any vehicle from 1 Jan 2027, with a mandatory in-car off switch (VC 4854; see §4.7).
 - **FasTrak:** Sts. & Hy. Code §31490 imposes a warrant requirement and retention limits (see §4.4).
 
 ### 5.3 Other states (examples)
@@ -377,7 +381,10 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
   - **21-day purge** unless the data is tied to an investigation.
   - Led Flock to wall off VA from National Lookup.
 - **Illinois** (2023 law): bars sharing ALPR data for immigration or abortion enforcement. The SoS audits found violations, which Flock disputes ([NPR Illinois](https://www.nprillinois.org/illinois/2025-08-27/hundreds-of-police-departments-use-camera-company-accused-of-breaking-state-law)).
-- **New Hampshire** (near-ban on ALPR except limited uses), **Maine** (21-day retention), **Minnesota** (60 days) and **Vermont**: **[UNVERIFIED — from memory; check NCSL's ALPR statutes page before publishing]**.
+- **New Hampshire** (RSA 261:75-b): plate records must be purged within **three minutes** unless the alarm leads to an arrest, citation, protective custody or a wanted vehicle. ALPRs may record plates only, not occupants ([NCSL ALPR statutes, updated 28 Sept 2026](https://www.ncsl.org/technology-and-communication/automated-license-plate-readers-state-statutes)).
+- **Maine** (29-A MRSA §2117-A): ALPR use is banned except by DOT, State Police (truck screening) and law enforcement. Non-investigative data "may not be stored for more than 21 days." Violation is a Class E crime ([statute](https://legislature.maine.gov/statutes/29-A/title29-Asec2117-A.html)).
+- **Minnesota** (§13.824): non-investigative data destroyed within **60 days**. No central state repository. Tracking a person under active investigation needs a warrant absent exigency. Public logs and biennial audits ([statute](https://www.revisor.mn.gov/statutes/cite/13.824)).
+- **Vermont** (23 V.S.A. §§1607–1609): NCSL lists 18-month retention, with "active data" limited to the past 7 days and written requests required. NCSL's entry also shows conflicting effective dates and a ban clause, so check the statute itself before publishing ([NCSL](https://www.ncsl.org/technology-and-communication/automated-license-plate-readers-state-statutes)).
 
 ---
 
@@ -408,14 +415,32 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 
 ---
 
-## 7. Open items / to verify before publishing
-- Final text of AB 3138 (location-tech opt-in mechanics and start date). leginfo returned 403 to the fetcher.
-- El Cajon case status (San Diego Superior Ct. 25CU053437C).
-- Current DeFlock camera counts.
-- Visual ID photos per vendor; use DeFlock's identification guide.
-- Whether Flock has re-opened National Lookup for CA, and its current CA out-of-state sharing settings.
-- Axon fixed-ALPR product name and form factor.
-- Other state ALPR statutes (NCSL).
-- Status of Texas v. GM and Texas v. Allstate.
-- Statutes marked [not fetched]: VC 2413, 5200, 4462/4463, 1808.21; DPPA; FMVSS 138; Texas 504.945; Jones; Carpenter; McCarthy.
-- *The research pass hit its web-search budget before these were checked.*
+## 7. Verification log (2026-12-12)
+
+Web search was unavailable in this pass (budget exhausted), so checks used direct fetches of primary sources only.
+
+**Confirmed**
+- VC 5201.1 text: (a) sell/manufacture ban, $1,000 per item; (b) operating with such a device; (c) altering reflective coating; $250 per violation for (b)/(c). AB 1085 effective 1 Jan 2026, signed 1 Oct 2025 (Carscoops).
+- Schmidt v. Norfolk: 4th Cir. No. 26-1227 is on the 26 Jan 2027 Richmond calendar (CA4 PDF).
+- AB 3138 mechanics, via current VC 4854: any vehicle from 1 Jan 2027; permanent disable; in-car on/off with no login; no remote re-enable; active-tracking indicator.
+- VC 2413 (CHP 60-day cap; no sale; law-enforcement-only sharing). VC 5200 (front and rear plates). 47 U.S.C. §333. Jones. Carpenter (footnote 3, seven days).
+- Other states: NH 3-minute purge; Maine 21 days and Class E crime; Minnesota 60 days (statute fetched).
+
+**Corrected**
+- Schmidt amici: the ACLU brief was joint with ACLU-VA and EFF (20 Apr 2026). "Cato" removed (no source).
+- AB 3138: the "Ch. 756, signed 27 Sept 2024" detail was downgraded to unconfirmed. "Around 2027 per secondary reports" was replaced with the statutory 1 Jan 2027 date.
+- Texas §504.945: now cited to the statute, with exact prohibited items and fines.
+
+**Unconfirmed (hedged, not removed)**
+- Visual descriptions of Flock, Vigilant/DRN, ELSAG and Axon units; Flex form factor.
+- eCall, Magnuson-Moss, Berla, anonymous FasTrak, BlueTOAD.
+- McCarthy (Justia 403). DPPA, VC 1808.21, VC 4462/4463, FMVSS 138.
+- Vermont's current ALPR text (NCSL entry is internally inconsistent).
+
+**Still open**
+- El Cajon case status.
+- DeFlock camera counts.
+- Flock National Lookup settings for CA.
+- Axon fixed-ALPR product.
+- Texas v. GM / Allstate status.
+- AB 3138 chapter number.
