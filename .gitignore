@@ -1,0 +1,11 @@
+# local working files (not part of the open-source repo)
+.venv/
+r.raw
+reel.mp3
+transcript.txt
+__pycache__/
+*.pyc
+data/cache/
+*.egg-info/
+.pytest_cache/
+BRIEF.md

@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "updated": "2026-12-12",
+  "notes": "Receive-only signatures for surveillance devices. Confidence reflects published field validation (RF Sentinel scores / flock-you notes), not our own testing. A hit is evidence, not proof. See research/notes/mapping-detection.md for sources and caveats.",
+  "signatures": [
+    {
+      "id": "flock-probe-ie-fingerprint",
+      "vendor": "flock", "kind": "alpr", "radio": "wifi",
+      "match": {"frame": "probe", "ssid_empty": true, "ie_prefix": "2,12,127,221:506f9a16030103"},
+      "confidence": 0.75,
+      "source": "https://github.com/colonelpanichacks/flock-you",
+      "notes": "Wildcard probe roughly every 125 ms carrying the Wi-Fi Alliance vendor IE 50:6F:9A:16 03 01 03. Full fingerprint 2,12,127,221:506f9a16030103,45,191,221:0050f208000000. Needs the monitor backend. RF Sentinel reports 11 of 12 cameras detected with 2 false alarms. This is the main Flock signal that still works after the late-2025 firmware changes."
+    },
+    {
+      "id": "flock-wifi-oui",
+      "vendor": "flock", "kind": "alpr", "radio": "wifi",
+      "match": {"mac_prefix": ["B4:1E:52"]},
+      "confidence": 0.75,
+      "source": "https://regauth.standards.ieee.org/standards-ra-web/pub/view.html#registries",
+      "notes": "IEEE MA-L registered to Flock Safety. Only seen when the radio uses its burned-in MAC."
+    },
+    {
+      "id": "flock-ble-oui",
+      "vendor": "flock", "kind": "alpr", "radio": "ble",
+      "match": {"mac_prefix": ["B4:1E:52"]},
+      "confidence": 0.7,
+      "source": "https://github.com/colonelpanichacks/flock-you",
+      "notes": "Same Flock OUI on a public BLE address."
+    },
+    {
+      "id": "flock-softap-ssid",
+      "vendor": "flock", "kind": "alpr", "radio": "wifi",
+      "match": {"ssid_regex": "^Flock(-[0-9A-Fa-f]{6})?$"},
+      "confidence": 0.85,
+      "source": "https://github.com/colonelpanichacks/flock-you",
+      "notes": "Management SoftAP, reported deactivated around December 2025. Kept for older or unpatched units."
+    },
+    {
+      "id": "flock-battery-name",
+      "vendor": "flock", "kind": "alpr", "radio": "ble",
+      "match": {"name_regex": "^(FS Ext Battery|Penguin-\\d{10}|FS-[0-9A-F]+)$"},
+      "confidence": 0.7,
+      "source": "https://github.com/colonelpanichacks/flock-you",
+      "notes": "Flock external battery ('Penguin'). Reported to have stopped advertising in spring 2026. A bare 10-digit name is deliberately excluded because it false-positived on phones."
+    },
+    {
+      "id": "flock-battery-mfg-serial",
+      "vendor": "flock", "kind": "alpr", "radio": "ble",
+      "match": {"company_ids": ["0x09C8"], "mfg_regex": "TN\\d{6,}"},
+      "confidence": 0.75,
+      "source": "https://github.com/colonelpanichacks/flock-you",
+      "notes": "Company ID 0x09C8 (XUNTONG) with an ASCII TN serial. The company ID alone is weak, because the silicon vendor is shared."
+    },
+    {
+      "id": "flock-accessory-gatt",
+      "vendor": "flock", "kind": "alpr", "radio": "ble",
+      "match": {"service_uuids": ["e8ccbb38-9532-46a8-9fe5-1814df172e6f", "20c944c1-add2-42d7-a638-967ee9a26ff6"]},
+      "confidence": 0.75,
+      "source": "https://github.com/colonelpanichacks/flock-you",
+      "notes": "Custom 128-bit service UUIDs from Flock accessory firmware."
+    },
+    {
+      "id": "flock-raven-services",
+      "vendor": "flock", "kind": "gunshot", "radio": "ble",
+      "match": {"service_uuids": ["3100", "3200", "3300", "3400", "3500"]},
+      "confidence": 0.7,
+      "source": "https://virtuallyscott.github.io/flock-you/ble-protocol",
+      "notes": "Flock Raven acoustic sensor. Matches only the 0x31xx-0x35xx range; the generic SIG UUIDs 0x1809, 0x1819 and 0x180A are not used."
+    },
+    {
+      "id": "axon-bwcdevice",
+      "vendor": "axon", "kind": "bodycam", "radio": "ble",
+      "match": {"payload_regex": "BWCDEVICE"},
+      "confidence": 0.9,
+      "source": "https://github.com/CIS-C0/RFSentinel/blob/main/docs/SIGNATURES.md",
+      "notes": "ASCII BWCDEVICE in service or manufacturer data. Only some packets carry it, so use a long cooldown. Field-validated by the ACAB/RF Sentinel projects."
+    },
+    {
+      "id": "axon-oui",
+      "vendor": "axon", "kind": "bodycam", "radio": "ble",
+      "match": {"mac_prefix": ["00:25:DF"]},
+      "confidence": 0.75,
+      "source": "https://github.com/judcrandall/lookout.py",
+      "notes": "IEEE OUI registered to Axon Enterprise (body cams, TASERs, in-car)."
+    },
+    {
+      "id": "axon-oui-wifi",
+      "vendor": "axon", "kind": "bodycam", "radio": "wifi",
+      "match": {"mac_prefix": ["00:25:DF"]},
+      "confidence": 0.75,
+      "source": "https://github.com/judcrandall/lookout.py",
+      "notes": "Axon OUI on Wi-Fi."
+    },
+    {
+      "id": "axon-taser-ble-ids",
+      "vendor": "axon", "kind": "bodycam", "radio": "ble",
+      "match": {"service_uuids": ["fc81", "fe6b", "fe6c"]},
+      "confidence": 0.6,
+      "source": "https://www.bluetooth.com/specifications/assigned-numbers/",
+      "notes": "Bluetooth SIG member UUIDs assigned to Axon (FC81) and TASER (FE6B/FE6C)."
+    },
+    {
+      "id": "axon-taser-company",
+      "vendor": "axon", "kind": "bodycam", "radio": "ble",
+      "match": {"company_ids": ["0x034D"]},
+      "confidence": 0.6,
+      "source": "https://www.bluetooth.com/specifications/assigned-numbers/",
+      "notes": "Company ID 0x034D (TASER International)."
+    },
+    {
+      "id": "axon-wifi-ssid",
+      "vendor": "axon", "kind": "bodycam", "radio": "wifi",
+      "match": {"ssid_regex": "^(AB[234]-|AXON-)"},
+      "confidence": 0.6,
+      "source": "https://github.com/B0z0dcl0wn/SignalSweep",
+      "notes": "Axon Body 2/3/4 Wi-Fi SSIDs, per SignalSweep."
+    },
+    {
+      "id": "motorola-ble-company",
+      "vendor": "motorola", "kind": "radio", "radio": "ble",
+      "match": {"company_ids": ["0x04EC"]},
+      "confidence": 0.3,
+      "source": "https://github.com/CIS-C0/RFSentinel/blob/main/docs/SIGNATURES.md",
+      "notes": "Motorola Solutions. Mostly two-way radios; in RF Sentinel field data, 27 of 27 hits were not body cams. Low value."
+    },
+    {
+      "id": "tracker-tile",
+      "vendor": "tile", "kind": "tracker", "radio": "ble",
+      "match": {"service_uuids": ["feed", "feec"]},
+      "confidence": 0.5,
+      "source": "https://www.bluetooth.com/specifications/assigned-numbers/",
+      "notes": "Tile tracker. For follower detection use AirGuard or your OS's unknown-tracker alerts, which also handle AirTags; this is only a coarse flag."
+    },
+    {
+      "id": "tracker-smarttag",
+      "vendor": "samsung", "kind": "tracker", "radio": "ble",
+      "match": {"service_uuids": ["fd5a"]},
+      "confidence": 0.5,
+      "source": "https://www.bluetooth.com/specifications/assigned-numbers/",
+      "notes": "Samsung SmartTag. Same caveat as tracker-tile."
+    }
+  ]
+}

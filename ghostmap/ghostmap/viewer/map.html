@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ghostmap viewer</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body, #map { height: 100%; margin: 0; }
+  #panel { position: absolute; z-index: 1000; top: 10px; right: 10px; background: #111d; color: #eee;
+           font: 13px/1.4 system-ui, sans-serif; padding: 10px 12px; border-radius: 6px; max-width: 260px; }
+  #panel input { width: 100%; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <b>ghostmap</b><br>
+  Load a cameras .geojson (and optionally a route exposure .json):<br>
+  <input type="file" id="file" accept=".geojson,.json" multiple>
+  <div id="stats"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map').setView([39.5, -98.35], 4);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+const colors = {alpr: '#e0245e', camera: '#f5a623', gunshot: '#7b61ff', other: '#888'};
+function cone(lat, lon, dir, color) {
+  const r = 0.00045, pts = [[lat, lon]];
+  for (let a = dir - 30; a <= dir + 30; a += 10) {
+    const t = a * Math.PI / 180;
+    pts.push([lat + r * Math.cos(t), lon + r * Math.sin(t) / Math.cos(lat * Math.PI / 180)]);
+  }
+  return L.polygon(pts, {color, weight: 1, fillOpacity: 0.15});
+}
+function addCameras(doc) {
+  const g = L.featureGroup();
+  const n = {};
+  for (const f of doc.features) {
+    const [lon, lat] = f.geometry.coordinates, p = f.properties, c = colors[p.kind] || colors.other;
+    n[p.kind] = (n[p.kind] || 0) + 1;
+    L.circleMarker([lat, lon], {radius: 5, color: c, fillOpacity: 0.8})
+      .bindPopup(`<b>${p.kind}</b> ${p.vendor || ''}<br>${p.id}<br>src ${p.source} conf ${p.confidence}`).addTo(g);
+    for (const d of p.directions || []) cone(lat, lon, d, c).addTo(g);
+  }
+  g.addTo(map);
+  if (g.getLayers().length) map.fitBounds(g.getBounds());
+  document.getElementById('stats').innerHTML = Object.entries(n).map(([k, v]) => `${k}: ${v}`).join('<br>');
+}
+function addExposure(doc) {
+  for (const h of doc.hits) L.circle([h.lat, h.lon], {radius: 25, color: '#ff0'}).bindPopup(`${h.kind} ${h.distance_m} m @ ${h.along_km} km`).addTo(map);
+}
+document.getElementById('file').onchange = async (e) => {
+  for (const file of e.target.files) {
+    const doc = JSON.parse(await file.text());
+    if (doc.type === 'FeatureCollection') addCameras(doc); else if (doc.hits) addExposure(doc);
+  }
+};
+</script>
+</body>
+</html>
