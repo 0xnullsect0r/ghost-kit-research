@@ -127,9 +127,9 @@ static void hexOut(const uint8_t *p, size_t n, char *out, size_t cap) {
   out[o] = 0;
 }
 
-class AdvCB : public NimBLEAdvertisedDeviceCallbacks {
-  void onResult(NimBLEAdvertisedDevice *d) override {
-    const uint8_t *addr = d->getAddress().getNative();   // little-endian
+class AdvCB : public NimBLEScanCallbacks {
+  void onResult(const NimBLEAdvertisedDevice *d) override {
+    const uint8_t *addr = d->getAddress().getVal();      // little-endian
     uint8_t mac[6];
     for (int i = 0; i < 6; i++) mac[i] = addr[5 - i];
     if (recentlySeen(mac, 0xB1)) return;
@@ -179,12 +179,12 @@ void setup() {
 
   NimBLEDevice::init("");
   NimBLEScan *scan = NimBLEDevice::getScan();
-  scan->setAdvertisedDeviceCallbacks(new AdvCB(), true);
+  scan->setScanCallbacks(new AdvCB(), true);   // true = report duplicates (we dedup ourselves)
   scan->setActiveScan(false);                  // passive: never send scan requests
   scan->setInterval(97);
   scan->setWindow(37);
-  scan->setDuplicateFilter(false);
-  scan->start(0, nullptr, false);              // scan forever
+  scan->setDuplicateFilter(0);
+  scan->start(0, false, true);                 // duration 0 = scan forever
 
   Serial.println("{\"ghostsensor\":\"ready\",\"version\":1}");
 }
