@@ -42,3 +42,36 @@ def csv_text(cameras) -> str:
         w.writerow([lat, lon, p["kind"], p.get("vendor") or "", ";".join(str(d) for d in p.get("directions") or []),
                     p["source"], p["confidence"], p["id"]])
     return out.getvalue()
+
+
+def blindspot(cameras, *, kinds=("alpr",), default_fov=70.0) -> dict:
+    """Camera feed in the Blindspot route-planner schema
+    (route-planner PLAN.md section 5, docs/spec/camera-feed.md there):
+    id, directions (list|None), fov, brand, operator, source
+    (osm|ghostkit|user), confidence, last_seen, verified."""
+    feats = []
+    for f in cameras:
+        p = f["properties"]
+        if p["kind"] not in kinds:
+            continue
+        src = p["source"]
+        if src == "osm":
+            fid, out_src = p["id"], "osm"
+        else:
+            fid, out_src = "gk:" + p["id"], "ghostkit"
+        feats.append({
+            "type": "Feature",
+            "geometry": f["geometry"],
+            "properties": {
+                "id": fid,
+                "directions": list(p.get("directions") or []) or None,
+                "fov": p.get("fov", default_fov),
+                "brand": p.get("vendor"),
+                "operator": p.get("operator"),
+                "source": out_src,
+                "confidence": p["confidence"],
+                "last_seen": p.get("observed"),
+                "verified": bool(p.get("verified", src in ("osm", "manual"))),
+            },
+        })
+    return {"type": "FeatureCollection", "features": feats}

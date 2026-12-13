@@ -6,8 +6,9 @@ A camera "sees" the route if
     inside its field of view (±fov/2 around any mapped direction).
 
 ALPR read range: vendors and agencies quote roughly 10-30 m for a reliable
-plate read per lane (Flock markets up to ~100 ft / 30 m); we default to 50 m
-to absorb mapping error in OSM node placement.  Tune with --range.
+plate read per lane (Flock markets up to ~100 ft / 30 m); we default to 75 m / 70 deg, the
+same zone FlockHopper and the Blindspot route planner use, to absorb mapping
+error in OSM node placement and keep scores comparable.  Tune with --range.
 """
 from __future__ import annotations
 
@@ -16,8 +17,8 @@ from dataclasses import dataclass, field
 from .geo import GridIndex, angle_diff, bbox_of, bearing, point_segment, polyline_length
 from .model import latlon
 
-DEFAULT_RANGE = {"alpr": 50.0, "camera": 40.0, "gunshot": 0.0, "other": 30.0}
-DEFAULT_FOV = 60.0  # DeFlock uses 50; ALPR lenses are narrow
+DEFAULT_RANGE = {"alpr": 75.0, "camera": 40.0, "gunshot": 0.0, "other": 30.0}
+DEFAULT_FOV = 70.0  # FlockHopper / Blindspot default cone; DeFlock draws 50
 
 
 @dataclass

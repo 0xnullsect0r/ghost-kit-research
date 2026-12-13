@@ -47,3 +47,21 @@ def test_scan_replay_and_sightings(tmp_path):
     assert main(["sightings", str(log), "-o", str(tmp_path / "sg.geojson")]) == 0
     fc = json.loads((tmp_path / "sg.geojson").read_text())
     assert fc["features"][0]["properties"]["source"] == "scan"
+
+
+def test_blindspot_export(tmp_path):
+    fc = model.collection([
+        model.feature(37.0, -122.0, id="osm:node/5", kind="alpr", vendor="flock", directions=[90], source="osm", confidence=0.9),
+        model.feature(37.1, -122.0, kind="alpr", source="scan", confidence=0.5),
+        model.feature(37.2, -122.0, kind="gunshot", source="osm"),
+    ])
+    cp = tmp_path / "c.geojson"
+    cp.write_text(json.dumps(fc))
+    assert main(["export", "--cameras", str(cp), "--format", "blindspot", "-o", str(tmp_path / "b.json")]) == 0
+    out = json.loads((tmp_path / "b.json").read_text())["features"]
+    assert len(out) == 2
+    a, b = (f["properties"] for f in out)
+    assert a == {"id": "osm:node/5", "directions": [90], "fov": 70.0, "brand": "flock", "operator": None,
+                 "source": "osm", "confidence": 0.9, "last_seen": None, "verified": True}
+    assert b["id"].startswith("gk:scan:") and b["source"] == "ghostkit" and b["verified"] is False
+    assert b["directions"] is None

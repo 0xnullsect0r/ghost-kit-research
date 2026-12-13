@@ -65,16 +65,22 @@ Everything ghostmap writes is a GeoJSON `FeatureCollection` of Points with:
 | `confidence` | 0–1 (osm 0.9, manual 0.8, scan ≤0.6) |
 | `operator`, `observed`, `tags` | provenance |
 
-The collection carries `"ghostkit": {"schema": 1, ...}`. This is the
-contract with the route-planner project: consumers should read only these
-fields.
+The collection carries `"ghostkit": {"schema": 1, ...}`.
+
+**Blindspot (route planner) feed:** `ghostmap export --format blindspot`
+writes the exact `cameras.geojson` schema that Blindspot consumes: `id`,
+`directions`, `fov`, `brand`, `operator`, `source` (`osm|ghostkit`),
+`confidence`, `last_seen`, `verified`. Ids that don't come from OSM are
+prefixed `gk:`. Only ALPRs are included. The published Ghost Kit feed is
+`feeds/ghostkit-cameras.geojson` in this repo, which holds cameras that
+Ghost Kit contributors verified and that aren't in OSM yet.
 
 ## How exposure is scored
 
 A camera counts against a route if the route passes within its read range
-(default 50 m for ALPR, 40 m for other cameras) **and** either its direction
-is unknown or the nearest route point falls inside its field of view (±30°
-by default). Unknown direction counts as a hit, which errs toward
+(default 75 m for ALPR, 40 m for other cameras) **and** either its direction
+is unknown or the nearest route point falls inside its field of view (±35°
+by default, the same 75 m / 70° zone FlockHopper and Blindspot use). Unknown direction counts as a hit, which errs toward
 over-counting. Tune with `--range` and `--fov`.
 
 Limits:

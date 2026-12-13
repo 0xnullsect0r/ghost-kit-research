@@ -1,13 +1,13 @@
 # Vehicle layer: ALPR and car tracking — research notes
 
-*Researched 2026-12-12. Every claim has a URL. Where a claim comes from one secondary source, memory, or a vendor's own marketing, it is flagged. Items marked **[UNVERIFIED]** were not checked against a primary source in this pass (the web-search budget ran out). Check them before publishing.*
+*Researched 2026-12-12. Every claim has a URL. Where a claim comes from one secondary source, memory, or a vendor's own marketing, it is flagged. Items marked **[UNVERIFIED]** were not checked against a primary source. A fact-check pass on 2026-12-12 resolved the legal items it could reach; see the verification log in §7.*
 
 ---
 
 ## 0. Bottom line (for the guide's intro)
 
 - If you drive a plated car on public roads in a US metro, assume an ALPR network logs it. Reads go to **Flock Safety** (the largest fixed network), **Motorola/Vigilant** (police LEARN plus the commercial **DRN** repo-truck data), **Axon** (in-car Fleet 3, and fixed cameras as cities leave Flock), **Genetec**, **Leonardo/ELSAG**, **Neology/PIPS** and **Rekor**.
-- **None of the legal "plate-hiding" products work well, and the ones that might work are illegal in California.** Since 1 Jan 2026, CA Vehicle Code 5201.1 bans *driving with* any product that obscures a plate from electronic readers, not just selling one ([carscoops](https://www.carscoops.com/2026/01/california-license-plate-device-ban-ab-1085/), [5201.1 text](https://california.public.law/codes/vehicle_code_section_5201.1)). Flock also sells "Vehicle Fingerprint", which finds cars with no readable plate by make, color, decals and accessories ([Flock](https://flocksafety.com/book-a-demo-v5)).
+- **None of the legal "plate-hiding" products work well, and the ones that might work are illegal in California.** Since 1 Jan 2026 (AB 1085, signed 1 Oct 2025), CA Vehicle Code 5201.1(b) bans *driving with* any product that obscures a plate from visual or electronic reading, not just selling one ($250 per violation) ([carscoops](https://www.carscoops.com/2026/01/california-license-plate-device-ban-ab-1085/), [5201.1 text](https://california.public.law/codes/vehicle_code_section_5201.1)). Flock also sells "Vehicle Fingerprint", which finds cars with no readable plate by make, color, decals and accessories ([Flock](https://flocksafety.com/book-a-demo-v5)).
 - What actually helps is **not being in the car**: transit, bike or walking for sensitive trips, plus route choice informed by the crowdsourced maps. Then work the **legal and policy layer**: CA SB 34 limits on sharing, records requests, and city-council votes on contracts.
 - **The car itself is a second tracker.** Telematics (OnStar, Toyota DCM and others) sold driving data to insurers via LexisNexis and Verisk ([FTC GM order](https://ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers)). Tire-pressure sensors broadcast fixed unencrypted IDs that $100 receivers can log ([IMDEA](https://networks.imdea.org/your-cars-tire-sensors-could-be-used-to-track-you/)).
 
@@ -139,7 +139,7 @@
 
 ## 2. Detecting ALPRs legally
 
-**Is passive detection legal?** Passive receive-only scanning of Wi-Fi and BLE advertisements is legal in the US. Do **not** transmit, deauth, jam, connect, or press a camera's buttons. Jamming violates 47 U.S.C. §333 and FCC rules ([FCC jammer enforcement](https://www.fcc.gov/general/jammer-enforcement) **[not fetched]**). Accessing the device without authorization risks the CFAA (18 U.S.C. §1030) and CA Penal Code §502. Removing or damaging a camera is theft or vandalism; the Sept 2026 teardown hackers stole one and Flock called it illegal ([cybernews](https://cybernews.com/privacy/hackers-flock-teardown-encryption-key-secrets/)).
+**Is passive detection legal?** Passive receive-only scanning of Wi-Fi and BLE advertisements is legal in the US. Do **not** transmit, deauth, jam, connect, or press a camera's buttons. Jamming violates 47 U.S.C. §333 ([statute](https://www.law.cornell.edu/uscode/text/47/333)) and FCC rules. Accessing the device without authorization risks the CFAA (18 U.S.C. §1030) and CA Penal Code §502. Removing or damaging a camera is theft or vandalism; the Sept 2026 teardown hackers stole one and Flock called it illegal ([cybernews](https://cybernews.com/privacy/hackers-flock-teardown-encryption-key-secrets/)).
 
 **Methods, best first**
 1. **Crowdsourced maps:** DeFlock (deflock.org) maps ALPRs, mostly Flock, on OpenStreetMap ([DeFlock](https://deflock.org/); OSM tagging methodology credited in [flock-you](https://github.com/colonelpanichacks/flock-you)). Camera counts and site details were not fetched (the site renders client-side).
@@ -221,7 +221,7 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
       - (c) bans erasing or painting over the reflective coating or altering a plate "to avoid visual or electronic capture" ($250).
     - This covers products that interfere with ALPRs **even if the plate looks readable to a human** ([5201.1 text](https://california.public.law/codes/vehicle_code_section_5201.1), [Carscoops on AB 1085](https://www.carscoops.com/2026/01/california-license-plate-device-ban-ab-1085/)).
   - **Other states:**
-    - Texas Transp. Code §504.945 bans coverings and coatings that impair readability or detectability ([statute](https://statutes.capitol.texas.gov/Docs/TN/htm/TN.504.htm) **[not fetched]**). An arXiv paper notes that Texas explicitly bans "illuminated devices" interfering with plate readability ([arXiv 2604.02457](https://arxiv.org/html/2604.02457v1)).
+    - Texas Transp. Code §504.945(a)(7) bans any "coating, covering, protective substance, or other material" that "distorts angular visibility or detectability" or obscures the characters; (a)(5) bans blurring or reflective matter that significantly impairs readability; (a)(6) bans an attached illuminated device that interferes with readability. Fines up to $200 generally; covering violations up to $300, then $600, then a Class B misdemeanor on repeat ([§504.945](https://texas.public.law/statutes/tex._transp._code_section_504.945)).
     - Most states have similar "clearly legible / unobstructed" rules.
 
 ### 3.7 Adversarial-pattern plate overlays or stickers (Benn Jordan), vehicle wraps (noRecognition)
@@ -233,8 +233,8 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 
 ### 3.8 Plate flippers, removing a plate, fake or "ghost" plates, illuminated or electronic jammers
 - **Effectiveness: N/A — illegal.**
-- **CA:** VC 5200 requires plates (front and rear for most cars) **[not fetched]**. VC 5201 requires them to be clearly visible. Flippers have been illegal since 2008 ([Carscoops](https://www.carscoops.com/2026/01/california-license-plate-device-ban-ab-1085/)). False plates are a separate offense (VC 4462/4463) **[not fetched]**.
-- **Federal:** radio jammers are illegal ([FCC](https://www.fcc.gov/general/jammer-enforcement) **[not fetched]**).
+- **CA:** VC 5200(a) requires two-plate vehicles to display "one in the front and the other in the rear" ([VC 5200](https://california.public.law/codes/vehicle_code_section_5200)). VC 5201 requires them to be clearly visible. Flippers have been illegal since 2008 ([Carscoops](https://www.carscoops.com/2026/01/california-license-plate-device-ban-ab-1085/)). False plates are a separate offense (VC 4462/4463; unconfirmed: section text not fetched).
+- **Federal:** radio jammers are illegal. 47 U.S.C. §333: "No person shall willfully or maliciously interfere with or cause interference to any radio communications" ([47 U.S.C. 333](https://www.law.cornell.edu/uscode/text/47/333)).
 - Tell readers plainly: these get you stopped, cited, and possibly charged. A missing or obscured plate is itself probable cause for a stop.
 
 ### 3.9 Garage or off-street parking
@@ -323,7 +323,7 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 ### 4.5 TPMS (tire-pressure sensors)
 - Each sensor broadcasts a **fixed, unencrypted ID** (315 MHz in the US). IMDEA researchers used about $100 receivers to capture more than 20,000 vehicles over 10 weeks, at ranges over 50 m. That is enough to re-identify cars without plates.
 - TPMS is outside the UN cybersecurity certification scope ([IMDEA](https://networks.imdea.org/your-cars-tire-sensors-could-be-used-to-track-you/), [Help Net Security](https://www.helpnetsecurity.com/2026/03/03/tires-sensor-car-tracking-research/), paper: "Can't Hide Your Stride", IEEE WONS 2026).
-- **Countermeasure:** none practical. TPMS is federally mandated on 2008+ cars (FMVSS 138) **[not fetched]**, so disabling it is not advised and may fail inspection or affect safety. Rating **0/5**; just note it as a threat-model item.
+- **Countermeasure:** none practical. TPMS is federally mandated on 2008+ cars (FMVSS 138; unconfirmed: standard text not fetched), so disabling it is not advised and may fail inspection or affect safety. Rating **0/5**; just note it as a threat-model item.
 - No evidence was found of police or commercial TPMS tracking networks in the US as of Dec 2026. Today it's a research and stalker-grade risk.
 
 ### 4.6 Bluetooth and Wi-Fi from the car itself
@@ -343,14 +343,14 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
 ## 5. Legal notes — US and California
 
 ### 5.1 Fourth Amendment
-- **US v. Jones (2012):** attaching a GPS tracker to a car is a search ([Justia](https://supreme.justia.com/cases/federal/us/565/400/) **[not fetched]**).
-- **Carpenter v. United States (2018):** 7+ days of historical cell-site location data requires a warrant, because of the "whole of physical movements" reasoning ([Justia](https://supreme.justia.com/cases/federal/us/585/16-402/) **[not fetched]**). The Fourth Circuit's *Leaders of a Beautiful Struggle v. Baltimore PD* (en banc, 2021) applied this reasoning to persistent aerial surveillance ([CA4 opinion](https://www.ca4.uscourts.gov/opinions/201495A.P.pdf) **[not fetched]**).
+- **US v. Jones (2012):** attaching a GPS tracker to a car and using it to monitor the car's movements is a search ([LII opinion](https://www.law.cornell.edu/supremecourt/text/10-1259)).
+- **Carpenter v. United States (2018):** acquiring historical cell-site location data is a search and generally requires a warrant; footnote 3 holds that "accessing seven days of CSLI constitutes a Fourth Amendment search" and leaves shorter periods undecided ([LII opinion](https://www.law.cornell.edu/supremecourt/text/16-402)). The Fourth Circuit's *Leaders of a Beautiful Struggle v. Baltimore PD* (en banc, 2021) applied this reasoning to persistent aerial surveillance ([CA4 opinion](https://www.ca4.uscourts.gov/opinions/201495A.P.pdf); opinion not re-fetched in the fact-check pass).
 - **Schmidt v. City of Norfolk** (E.D. Va., Institute for Justice, about 172–200 Flock cameras):
   - The motion to dismiss was denied in Feb 2025 ([IJ](https://ij.org/press-release/judge-rules-lawsuit-challenging-norfolks-use-of-flock-cameras-can-proceed/)).
   - **Summary judgment for the city on 27 Jan 2026.** The court held that Norfolk's Flock use was *not* a Fourth Amendment search and distinguished Carpenter and Beautiful Struggle ([Courthouse News](https://courthousenews.com/judge-holds-norfolks-license-plate-reader-use-constitutional/), [Munger Tolles](https://www.mto.com/achievement/mto-secures-favorable-ruling-for-city-of-norfolk-in-fourth-amendment-challenge/)).
-  - **Appeal: 4th Cir. No. 26-1227.** ACLU, EPIC and Cato filed amicus briefs ([ACLU](https://www.aclu.org/cases/schmidt-v-norfolk), [EPIC](https://epic.org/epic-files-amicus-brief-arguing-citys-use-of-flock-alprs-violated-fourth-amendment/)). **Oral argument is calendared for 26 Jan 2027** ([CA4 calendar](https://www.ca4.uscourts.gov/cal/internetcalJan262027.pdf)).
+  - **Appeal: 4th Cir. No. 26-1227 (*Lee Schmidt v. City of Norfolk*).** ACLU, ACLU of Virginia and EFF filed a joint amicus brief on 20 Apr 2026 asking for reversal ([ACLU](https://www.aclu.org/cases/schmidt-v-norfolk)). EPIC filed its own amicus brief ([EPIC](https://epic.org/epic-files-amicus-brief-arguing-citys-use-of-flock-alprs-violated-fourth-amendment/); page returned 403 in the fact-check pass). **Oral argument is calendared for Tuesday 26 Jan 2027, Richmond** (the court's calendar lists the issue as whether the district court erred in holding the Flock network "did not constitute a search") ([CA4 calendar](https://www.ca4.uscourts.gov/cal/internetcalJan262027.pdf)).
   - **Bottom line as of Dec 2026:** no federal appellate court has held ALPR networks to be a search.
-- **Commonwealth v. McCarthy** (Mass. SJC 2020): a few ALPRs at bridges was not a search, but the court suggested a dense network could be ([Mass. SJC](https://law.justia.com/cases/massachusetts/supreme-court/2020/sjc-12746.html) **[not fetched]**).
+- **Commonwealth v. McCarthy** (Mass. SJC 2020): a few ALPRs at bridges was not a search, but the court suggested a dense network could be ([Mass. SJC](https://law.justia.com/cases/massachusetts/supreme-court/2020/sjc-12746.html); unconfirmed in the fact-check pass: Justia returned 403, so this summary rests on the earlier note).
 
 ### 5.2 California
 - **SB 34 (2015), Civ. Code 1798.90.5–.55:**
@@ -364,10 +364,10 @@ Rating scale: 5 = reliably prevents your vehicle being logged or linked; 1 = neg
   - Would have set a 60-day retention cap and DOJ audits.
   - **Vetoed by Newsom in Oct 2025** ([CalMatters](https://calmatters.org/economy/technology/2025/10/newsom-vetoes-license-plate-reader-regulations/)).
   - Every CA ALPR reform bill since 2022 has failed, including again in 2026 ([CalMatters Sept 2026](https://calmatters.org/economy/technology/2026/09/california-kills-flock-camera-regulation-again/)).
-  - **CA has no statewide retention cap for local agencies.** CHP is limited to 60 days by VC 2413 ([referenced in search summary](https://law.justia.com/codes/california/2021/code-shc/division-17/chapter-8/section-31490/) **[VC 2413 not fetched directly]**).
+  - **CA has no statewide retention cap for local agencies.** CHP may keep LPR data "for no more than 60 days" except as evidence or for felony investigations, may not sell it, and may share it only with law enforcement (VC 2413(b)–(c)) ([VC 2413](https://california.public.law/codes/vehicle_code_section_2413)).
 - **SB 34 does not restrict private ALPR operators from selling to private parties** in the same way. DRN-style data and HOA or retail Flock cameras are "ALPR operators" subject to the policy and security rules, but .55's sharing ban applies to *public agencies* only.
 - **Plate-obscuring law:** VC 5201 and 5201.1 (see §3.6). As of 1 Jan 2026, using an ALPR-defeating device is a $250 per-violation offense for drivers.
-- **DMV records:** CA DMV home addresses are confidential under VC 1808.21, and federal DPPA (18 U.S.C. §2721) limits DMV data disclosure. Both have broad exceptions for law enforcement, insurers, and towing or repossession ([DPPA](https://www.law.cornell.edu/uscode/text/18/2721) **[not fetched]**). ALPR plus DMV lookup is how a plate becomes a name.
+- **DMV records:** CA DMV home addresses are confidential under VC 1808.21, and federal DPPA (18 U.S.C. §2721) limits DMV data disclosure. Both have broad exceptions for law enforcement, insurers, and towing or repossession ([DPPA](https://www.law.cornell.edu/uscode/text/18/2721); unconfirmed: DPPA exception list and VC 1808.21 not fetched in the fact-check pass). ALPR plus DMV lookup is how a plate becomes a name.
 - **Digital plates:** AB 3138 (2024) allows location tracking (see §4.7).
 - **FasTrak:** Sts. & Hy. Code §31490 imposes a warrant requirement and retention limits (see §4.4).
 

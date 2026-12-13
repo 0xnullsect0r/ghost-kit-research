@@ -116,7 +116,13 @@ def cmd_avoid(a):
 
 def cmd_export(a):
     cams = _read_fc(a.cameras)
-    _write(a.output, export.gpx(cams) if a.format == "gpx" else export.csv_text(cams))
+    if a.format == "gpx":
+        out = export.gpx(cams)
+    elif a.format == "blindspot":
+        out = json.dumps(export.blindspot(cams))
+    else:
+        out = export.csv_text(cams)
+    _write(a.output, out)
 
 
 def _observations(a):
@@ -257,7 +263,7 @@ def build_parser():
     p.add_argument("route", help="GPX, GeoJSON LineString or lat,lon CSV")
     p.add_argument("--cameras", required=True)
     p.add_argument("--range", type=float, help="override read range in metres")
-    p.add_argument("--fov", type=float, default=60.0)
+    p.add_argument("--fov", type=float, default=70.0)
     p.add_argument("--kinds", default="alpr,camera")
     p.add_argument("--json", action="store_true")
     p.add_argument("-o", "--output", default="-")
@@ -277,7 +283,7 @@ def build_parser():
 
     p = sub.add_parser("export", help="export cameras as GPX waypoints or CSV")
     p.add_argument("--cameras", required=True)
-    p.add_argument("--format", choices=["gpx", "csv"], default="gpx")
+    p.add_argument("--format", choices=["gpx", "csv", "blindspot"], default="gpx")
     p.add_argument("-o", "--output", default="-")
     p.set_defaults(fn=cmd_export)
 
