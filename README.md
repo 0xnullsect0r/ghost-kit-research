@@ -23,6 +23,8 @@ how well it actually works, including the popular ones that don't.
 
 * **[RESEARCH.md](RESEARCH.md)**: the synthesis. How the layers fit
   together, what matters most, and a step-by-step plan.
+* **[LIVING.md](LIVING.md)**: the system of living. One-time setup, daily
+  habits, a sensitive-trip protocol, an anti-stalker checklist and maintenance.
 * **[RATINGS.md](RATINGS.md)**: every measure with an effectiveness score
   (0–5), cost and legality, in one table.
 * **[THREAT_MODEL.md](THREAT_MODEL.md)**: who is collecting, what they can
@@ -39,7 +41,8 @@ how well it actually works, including the popular ones that don't.
 
 ```sh
 pip install ./ghostmap
-ghostmap fetch --state CA -o ca.geojson
+ghostmap build north-america/us/california -o ca.geojson   # from a Geofabrik extract
+ghostmap fetch --state CA -o ca.geojson                    # or live from Overpass
 ghostmap exposure my-commute.gpx --cameras ca.geojson
 ```
 

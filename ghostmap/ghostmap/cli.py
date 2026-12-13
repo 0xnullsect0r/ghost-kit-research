@@ -10,7 +10,7 @@ import time
 from importlib import resources
 from pathlib import Path
 
-from . import avoid, export, merge as merge_mod, model, overpass, scan, signatures
+from . import avoid, export, merge as merge_mod, model, overpass, pbf, scan, signatures
 from .exposure import score
 from .geo import GridIndex, bbox_of, haversine
 from .routes import load_route
@@ -51,16 +51,55 @@ def cmd_fetch(a):
         area = st if "-" in st else f"US-{st}"
     else:
         area = None
-    els = overpass.fetch(bbox=a.bbox, area_iso=area, all_cameras=a.all_cameras, tile_deg=a.tile, log=_log)
+    if a.pbf:
+        els = pbf.read(a.pbf, all_cameras=a.all_cameras, log=_log)
+    else:
+        els = overpass.fetch(bbox=a.bbox, area_iso=area, all_cameras=a.all_cameras, tile_deg=a.tile, log=_log)
     feats = [f for f in (model.from_osm(e) for e in els) if f]
     fc = model.collection(feats, generated=dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-                          query={"bbox": a.bbox, "area": area, "all_cameras": a.all_cameras},
+                          query={"bbox": a.bbox, "area": area, "pbf": a.pbf, "all_cameras": a.all_cameras},
                           attribution="(c) OpenStreetMap contributors, ODbL 1.0")
     kinds: dict[str, int] = {}
     for f in feats:
         kinds[f["properties"]["kind"]] = kinds.get(f["properties"]["kind"], 0) + 1
     _log(f"{len(feats)} features: {kinds}")
     _write(a.output, json.dumps(fc, indent=1))
+
+
+GEOFABRIK = "https://download.geofabrik.de/{region}-latest.osm.pbf"
+
+
+def cmd_build(a):
+    """Download a Geofabrik extract (cached, re-used if fresh) and build the map from it."""
+    import os
+    import urllib.request
+
+    cache = Path(a.cache).expanduser()
+    cache.mkdir(parents=True, exist_ok=True)
+    region = a.region.strip("/")
+    dest = cache / (region.replace("/", "_") + ".osm.pbf")
+    fresh = dest.exists() and (time.time() - dest.stat().st_mtime) < a.max_age_hours * 3600
+    if not fresh:
+        url = GEOFABRIK.format(region=region)
+        _log(f"downloading {url}")
+        tmp = dest.with_suffix(".part")
+        req = urllib.request.Request(url, headers={"User-Agent": overpass.USER_AGENT})
+        with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as fh:
+            total = int(r.headers.get("Content-Length") or 0)
+            done = 0
+            while chunk := r.read(1 << 20):
+                fh.write(chunk)
+                done += len(chunk)
+                if total and done % (64 << 20) < (1 << 20):
+                    _log(f"  {done >> 20}/{total >> 20} MB")
+        with open(tmp, "rb") as fh:
+            if fh.read(4) == b"<!DO" or tmp.stat().st_size < 1000:
+                raise SystemExit(f"{url} did not return a PBF; check the region path at download.geofabrik.de")
+        os.replace(tmp, dest)
+    else:
+        _log(f"using cached {dest}")
+    a.pbf, a.bbox, a.state, a.tile = str(dest), None, None, None
+    cmd_fetch(a)
 
 
 def cmd_merge(a):
@@ -242,10 +281,19 @@ def build_parser():
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--bbox", type=_bbox, help="south,west,north,east")
     g.add_argument("--state", help="US state code (CA) or ISO3166-2 code")
+    g.add_argument("--pbf", help="read a local .osm.pbf extract (e.g. Geofabrik) instead of Overpass")
     p.add_argument("--all-cameras", action="store_true", help="include every man_made=surveillance, not just ALPR")
     p.add_argument("--tile", type=float, help="split bbox into N-degree tiles")
     p.add_argument("-o", "--output", default="-")
     p.set_defaults(fn=cmd_fetch)
+
+    p = sub.add_parser("build", help="download a Geofabrik extract and build the camera map from it (no Overpass)")
+    p.add_argument("region", help="Geofabrik path, e.g. north-america/us/oregon or europe/germany")
+    p.add_argument("--cache", default="~/.cache/ghostmap")
+    p.add_argument("--max-age-hours", type=float, default=20.0, help="re-download if the cached extract is older")
+    p.add_argument("--all-cameras", action="store_true")
+    p.add_argument("-o", "--output", default="-")
+    p.set_defaults(fn=cmd_build)
 
     p = sub.add_parser("merge", help="merge camera layers, de-duplicating")
     p.add_argument("inputs", nargs="+")

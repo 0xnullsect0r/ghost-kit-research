@@ -22,7 +22,11 @@ pip install ./ghostmap            # or: pip install './ghostmap[ble]'
 ## Quick start
 
 ```sh
-# 1. Build a map: every ALPR mapped in California (or use --bbox s,w,n,e)
+# 1. Build a map: every ALPR mapped in California.
+#    Preferred: from a Geofabrik extract (no Overpass server involved, cached ~20 h)
+ghostmap build north-america/us/california -o ca-alpr.geojson
+ghostmap fetch --pbf my-extract.osm.pbf -o mine.geojson     # any local .osm.pbf
+#    Or live from Overpass (fresher, but public servers rate-limit and ban)
 ghostmap fetch --state CA -o ca-alpr.geojson
 ghostmap fetch --bbox 37.70,-122.52,37.82,-122.35 --all-cameras -o sf-all.geojson
 
@@ -113,10 +117,11 @@ transmits, jams or connects to anything. Jamming is a federal crime
 * Code: AGPL-3.0-or-later.
 * Map data from OpenStreetMap is © OpenStreetMap contributors, under ODbL 1.0.
   Keep the attribution if you redistribute exports.
-* Public Overpass servers rate-limit and ban heavy users. For whole-country
-  pulls, run your own Overpass, or filter a Geofabrik extract
-  (`osmium tags-filter us-latest.osm.pbf n/surveillance:type=ALPR -o alpr.osm.pbf`).
-  A built-in PBF importer is on the roadmap.
+* Public Overpass servers rate-limit and ban heavy users, so `ghostmap build`
+  is the default path. It reads Geofabrik `.osm.pbf` extracts with a
+  built-in pure-Python decoder that skips any block whose string table has
+  no surveillance tags, so most of the file is never decoded. A Rhode Island
+  extract takes about 2 s. Extracts are about a day behind live OSM.
 * Please contribute verified cameras back to OSM (`man_made=surveillance`,
   `surveillance:type=ALPR`, `manufacturer=*`, `camera:direction=*`). That
   is the shared map everyone, including DeFlock, builds on.
