@@ -171,6 +171,9 @@ def _observations(a):
     if a.backend == "monitor":
         yield from scan.monitor_stream(a.iface)
         return
+    if a.backend == "serial":
+        yield from scan.serial_stream(a.port)
+        return
     while True:
         batch = scan.nmcli_once() if a.backend == "nmcli" else scan.ble_once(a.seconds)
         yield from batch
@@ -336,9 +339,10 @@ def build_parser():
     p.set_defaults(fn=cmd_export)
 
     p = sub.add_parser("scan", help="passive Wi-Fi/BLE scan against surveillance-device signatures")
-    p.add_argument("--backend", choices=["nmcli", "ble", "monitor", "jsonl"], default="nmcli")
+    p.add_argument("--backend", choices=["nmcli", "ble", "monitor", "serial", "jsonl"], default="nmcli")
     p.add_argument("--iface", help="monitor-mode interface (monitor backend)")
     p.add_argument("--input", help="observations file (jsonl backend)")
+    p.add_argument("--port", default="/dev/ttyACM0", help="ghostsensor serial port (serial backend)")
     p.add_argument("--signatures", help="custom signatures.json")
     p.add_argument("--seconds", type=float, default=8.0, help="BLE scan window")
     p.add_argument("--interval", type=float, default=15.0, help="pause between scans")

@@ -65,3 +65,26 @@ def test_blindspot_export(tmp_path):
                  "source": "osm", "confidence": 0.9, "last_seen": None, "verified": True}
     assert b["id"].startswith("gk:scan:") and b["source"] == "ghostkit" and b["verified"] is False
     assert b["directions"] is None
+
+
+def test_serial_backend_with_pty(tmp_path):
+    """Feed ghostsensor-style lines through a pseudo-terminal."""
+    import os
+    import pty
+    import threading
+
+    from ghostmap import scan, signatures
+
+    master, slave = pty.openpty()
+    name = os.ttyname(slave)
+    lines = [
+        b'{"ghostsensor":"ready","version":1}\n',
+        b'garbage\n',
+        b'{"radio":"wifi","frame":"probe","mac":"70:c9:4e:00:00:01","ssid":null,'
+        b'"ie":"2,12,127,221:506f9a16030103,45,191,221:0050f208000000","rssi":-70,"chan":6}\n',
+    ]
+    threading.Thread(target=lambda: [os.write(master, l) for l in lines], daemon=True).start()
+    obs = next(scan.serial_stream(name))
+    assert obs["frame"] == "probe" and "ts" in obs
+    assert [s.id for s in signatures.match(obs, signatures.load())] == ["flock-probe-ie-fingerprint"]
+    os.close(master)

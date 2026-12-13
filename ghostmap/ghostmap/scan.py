@@ -9,6 +9,9 @@ normal Wi-Fi/BLE scan does, and nothing jams or connects to devices):
   monitor  802.11 beacons + probe requests from a monitor-mode interface via
            scapy (root, and a spare adapter: monitor mode takes the card
            off your network).  Needed for devices that only probe.
+  serial   Read observations from the ghostsensor ESP32 firmware
+           (firmware/ghostsensor) over USB: promiscuous Wi-Fi (probe
+           requests included) + passive BLE, no root, no second adapter.
   jsonl    Replay observations from a file (Kismet/Android exports, tests).
 """
 from __future__ import annotations
@@ -130,6 +133,42 @@ def monitor_stream(iface: str) -> Iterator[dict]:
     threading.Thread(target=lambda: sniff(iface=iface, prn=handle, store=False), daemon=True).start()
     while True:
         yield q.get()
+
+
+def serial_stream(port: str, baud: int = 115200) -> Iterator[dict]:
+    """Yield observations from a ghostsensor on `port` (stdlib only: termios)."""
+    import os
+    import termios
+    import tty
+
+    fd = os.open(port, os.O_RDONLY | os.O_NOCTTY)
+    try:
+        tty.setraw(fd)
+        attrs = termios.tcgetattr(fd)
+        speed = getattr(termios, f"B{baud}", termios.B115200)
+        attrs[4] = attrs[5] = speed
+        termios.tcsetattr(fd, termios.TCSANOW, attrs)
+        buf = b""
+        while True:
+            chunk = os.read(fd, 4096)
+            if not chunk:
+                time.sleep(0.05)
+                continue
+            buf += chunk
+            *lines, buf = buf.split(b"\n")
+            for ln in lines:
+                ln = ln.strip()
+                if not ln.startswith(b"{"):
+                    continue
+                try:
+                    obs = json.loads(ln)
+                except json.JSONDecodeError:
+                    continue  # partial line after reset
+                if "radio" in obs:
+                    obs.setdefault("ts", time.time())
+                    yield obs
+    finally:
+        os.close(fd)
 
 
 def jsonl_stream(path: str) -> Iterator[dict]:
