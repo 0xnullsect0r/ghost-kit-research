@@ -159,6 +159,7 @@ Effectiveness scale: 1 = token, 3 = meaningful partial, 5 = closes the gap for t
   - CR called the services "largely ineffective." The sample was small and not statistically significant.
   - https://innovation.consumerreports.org/Data-Defense_-Evaluating-People-Search-Site-Removal-Services-.pdf ; https://advocacy.consumerreports.org/press_release/consumer-reports-evaluation-of-people-search-site-removal-services-finds-that-they-are-largely-ineffective/
 - Optery disputes the methodology. That is a vendor rebuttal. https://www.optery.com/optery-statement-on-consumer-reports-people-search-removal-study/
+- **Free local option:** the core [f*ck data brokers](https://databrokers.dev/) tool is an MIT-licensed Python request generator and tracker that runs locally without an account. It does not independently confirm deletion. [V] https://github.com/gary23w/f-ck_data_brokers ; https://github.com/gary23w/f-ck_data_brokers/blob/main/policy.md
 - **Honest take:**
   - Do manual opt-outs for the big sites first.
   - Use DROP if you're in California.
