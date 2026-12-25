@@ -46,6 +46,10 @@ ghostmap fetch --state CA -o ca.geojson                    # or live from Overpa
 ghostmap exposure my-commute.gpx --cameras ca.geojson
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): changes need sources, ratings stay honest, and nothing illegal.
+
 ## Ground rules
 
 1. **Honest ratings.** If something is security theater, we say so.
